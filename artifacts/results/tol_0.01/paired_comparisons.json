@@ -1,0 +1,86 @@
+[
+  {
+    "candidate": "tool_a",
+    "baseline": "query_a",
+    "accuracy_difference": -0.01015228426395939,
+    "accuracy_difference_ci95": [
+      -0.03468712192498991,
+      0.0
+    ],
+    "avg_cost_difference_usd": -8.27888083392096e-05,
+    "avg_cost_difference_ci95_usd": [
+      -0.00016085488532402605,
+      -2.5734592726773687e-05
+    ]
+  },
+  {
+    "candidate": "tool_b",
+    "baseline": "query_b",
+    "accuracy_difference": -0.02030456852791878,
+    "accuracy_difference_ci95": [
+      -0.05747427333453692,
+      0.017782435129740492
+    ],
+    "avg_cost_difference_usd": -0.0002015246425446155,
+    "avg_cost_difference_ci95_usd": [
+      -0.0004952462959085696,
+      4.2085642012477565e-05
+    ]
+  },
+  {
+    "candidate": "tool_b",
+    "baseline": "tool_a",
+    "accuracy_difference": -0.025380710659898477,
+    "accuracy_difference_ci95": [
+      -0.05472807196892251,
+      -0.004545454545454545
+    ],
+    "avg_cost_difference_usd": -0.00041733066098515993,
+    "avg_cost_difference_ci95_usd": [
+      -0.0007277863093388652,
+      -0.00019643255796853335
+    ]
+  },
+  {
+    "candidate": "extended_a",
+    "baseline": "tool_a",
+    "accuracy_difference": 0.01015228426395939,
+    "accuracy_difference_ci95": [
+      0.0,
+      0.034687121924989885
+    ],
+    "avg_cost_difference_usd": 3.364209152874455e-05,
+    "avg_cost_difference_ci95_usd": [
+      -2.4056049873196906e-05,
+      9.198761925820628e-05
+    ]
+  },
+  {
+    "candidate": "extended_b",
+    "baseline": "tool_b",
+    "accuracy_difference": 0.02030456852791878,
+    "accuracy_difference_ci95": [
+      0.0,
+      0.04790979538249701
+    ],
+    "avg_cost_difference_usd": 0.0003070642051209758,
+    "avg_cost_difference_ci95_usd": [
+      0.00013619492551132425,
+      0.0005728507411760352
+    ]
+  },
+  {
+    "candidate": "extended_b",
+    "baseline": "extended_a",
+    "accuracy_difference": -0.015228426395939087,
+    "accuracy_difference_ci95": [
+      -0.03390036202073392,
+      0.0
+    ],
+    "avg_cost_difference_usd": -0.00014390854739292872,
+    "avg_cost_difference_ci95_usd": [
+      -0.0002943599762699808,
+      -2.823940111350372e-05
+    ]
+  }
+]

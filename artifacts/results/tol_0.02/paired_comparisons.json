@@ -1,0 +1,86 @@
+[
+  {
+    "candidate": "tool_a",
+    "baseline": "query_a",
+    "accuracy_difference": -0.01015228426395939,
+    "accuracy_difference_ci95": [
+      -0.03468712192498991,
+      0.0
+    ],
+    "avg_cost_difference_usd": -8.27888083392096e-05,
+    "avg_cost_difference_ci95_usd": [
+      -0.00016085488532402605,
+      -2.5734592726773687e-05
+    ]
+  },
+  {
+    "candidate": "tool_b",
+    "baseline": "query_b",
+    "accuracy_difference": -0.025380710659898477,
+    "accuracy_difference_ci95": [
+      -0.08298879256566352,
+      0.026597517730496446
+    ],
+    "avg_cost_difference_usd": -0.00045339754792712763,
+    "avg_cost_difference_ci95_usd": [
+      -0.000762409097077396,
+      -0.0002070370242810805
+    ]
+  },
+  {
+    "candidate": "tool_b",
+    "baseline": "tool_a",
+    "accuracy_difference": -0.030456852791878174,
+    "accuracy_difference_ci95": [
+      -0.08523474880382774,
+      0.01282327586206895
+    ],
+    "avg_cost_difference_usd": -0.0006692035663676721,
+    "avg_cost_difference_ci95_usd": [
+      -0.001000782907816161,
+      -0.0004388863114098185
+    ]
+  },
+  {
+    "candidate": "extended_a",
+    "baseline": "tool_a",
+    "accuracy_difference": -0.050761421319796954,
+    "accuracy_difference_ci95": [
+      -0.10043973067258666,
+      -0.01176298589611284
+    ],
+    "avg_cost_difference_usd": -0.00048124687700909973,
+    "avg_cost_difference_ci95_usd": [
+      -0.0007158798070383685,
+      -0.00028992506097102246
+    ]
+  },
+  {
+    "candidate": "extended_b",
+    "baseline": "tool_b",
+    "accuracy_difference": 0.025380710659898477,
+    "accuracy_difference_ci95": [
+      -0.0170503526645768,
+      0.0804753028890959
+    ],
+    "avg_cost_difference_usd": 0.0005589371105034879,
+    "avg_cost_difference_ci95_usd": [
+      0.00035694121002053736,
+      0.000852786907317011
+    ]
+  },
+  {
+    "candidate": "extended_b",
+    "baseline": "extended_a",
+    "accuracy_difference": 0.04568527918781726,
+    "accuracy_difference_ci95": [
+      0.0,
+      0.1
+    ],
+    "avg_cost_difference_usd": 0.0003709804211449156,
+    "avg_cost_difference_ci95_usd": [
+      0.00010640761691085825,
+      0.0006539215092912452
+    ]
+  }
+]

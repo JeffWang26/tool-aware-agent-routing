@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "out": "artifacts/exploration_live",
+  "new_routers": 33,
+  "new_paid_calls": 0,
+  "selection": "training group OOF Live only; original validation and test are descriptive",
+  "exploratory": true,
+  "bootstrap_comparisons": 41,
+  "both_familywise_bounds_pass": 0
+}

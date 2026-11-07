@@ -1,0 +1,662 @@
+{
+  "query_lr_raw_a": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_lr_raw_b": {
+    "live": {
+      "parameter": 30.29339404472834,
+      "constant": null,
+      "accuracy": 0.7566191446028513,
+      "avg_cost_usd": 0.002018688363551926,
+      "large_fraction": 0.9877800407331976,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 32.2452267443973,
+      "constant": null,
+      "accuracy": 0.8405650857719476,
+      "avg_cost_usd": 0.0021434560977706745,
+      "large_fraction": 0.9036326942482341,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_lr_cal_a": {
+    "live": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.7556008146639511,
+      "avg_cost_usd": 0.001992469093904031,
+      "large_fraction": 0.9531568228105907,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.8471241170534813,
+      "avg_cost_usd": 0.002477658877140305,
+      "large_fraction": 0.9641775983854692,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_lr_cal_b": {
+    "live": {
+      "parameter": 24.06289821535612,
+      "constant": null,
+      "accuracy": 0.7586558044806517,
+      "avg_cost_usd": 0.0019469635955808402,
+      "large_fraction": 0.9623217922606925,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 20.345362638806634,
+      "constant": null,
+      "accuracy": 0.8451059535822402,
+      "avg_cost_usd": 0.0022410565609980626,
+      "large_fraction": 0.9339051463168516,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_hgb_raw_a": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.9,
+      "constant": null,
+      "accuracy": 0.8435923309788093,
+      "avg_cost_usd": 0.002421874854683609,
+      "large_fraction": 0.934409687184662,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_hgb_raw_b": {
+    "live": {
+      "parameter": 12.06001738960896,
+      "constant": null,
+      "accuracy": 0.7576374745417516,
+      "avg_cost_usd": 0.001994696007358482,
+      "large_fraction": 0.9663951120162932,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 12.837055983067971,
+      "constant": null,
+      "accuracy": 0.8420787083753785,
+      "avg_cost_usd": 0.0023880865330032,
+      "large_fraction": 0.9389505549949546,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_hgb_cal_a": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_hgb_cal_b": {
+    "live": {
+      "parameter": 30.29339404472834,
+      "constant": null,
+      "accuracy": 0.7535641547861507,
+      "avg_cost_usd": 0.0019248668798614078,
+      "large_fraction": 0.9531568228105907,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 25.613294038161307,
+      "constant": null,
+      "accuracy": 0.8446014127144299,
+      "avg_cost_usd": 0.0022837819417365238,
+      "large_fraction": 0.9419778002018163,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_gain_ridge_b": {
+    "live": {
+      "parameter": 30.29339404472834,
+      "constant": null,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.002020172127344687,
+      "large_fraction": 0.9898167006109979,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 32.2452267443973,
+      "constant": null,
+      "accuracy": 0.8420787083753785,
+      "avg_cost_usd": 0.002137981321114294,
+      "large_fraction": 0.9021190716448032,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_gain_hgb_b": {
+    "live": {
+      "parameter": 19.113839461753887,
+      "constant": null,
+      "accuracy": 0.7515274949083504,
+      "avg_cost_usd": 0.0018890646725371247,
+      "large_fraction": 0.8930753564154786,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 16.160895989708617,
+      "constant": null,
+      "accuracy": 0.8451059535822402,
+      "avg_cost_usd": 0.0023682040729455026,
+      "large_fraction": 0.9399596367305751,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "query_joint_hgb_b": {
+    "live": {
+      "parameter": 15.18266235845828,
+      "constant": null,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020359517679898642,
+      "large_fraction": 0.9928716904276986,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 20.345362638806634,
+      "constant": null,
+      "accuracy": 0.8395560040363269,
+      "avg_cost_usd": 0.0022519730292730774,
+      "large_fraction": 0.9011099899091827,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_lr_raw_a": {
+    "live": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.7515274949083504,
+      "avg_cost_usd": 0.0019432149858923055,
+      "large_fraction": 0.9409368635437881,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.86,
+      "constant": null,
+      "accuracy": 0.8415741675075681,
+      "avg_cost_usd": 0.0022627218561659143,
+      "large_fraction": 0.8627648839556004,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_lr_raw_b": {
+    "live": {
+      "parameter": 9.579612323832226,
+      "constant": null,
+      "accuracy": 0.7505091649694501,
+      "avg_cost_usd": 0.00196084370415581,
+      "large_fraction": 0.9429735234215886,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 12.837055983067971,
+      "constant": null,
+      "accuracy": 0.8405650857719476,
+      "avg_cost_usd": 0.002431952326658558,
+      "large_fraction": 0.9515640766902119,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_lr_cal_a": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.8486377396569122,
+      "avg_cost_usd": 0.0024904068688233593,
+      "large_fraction": 0.9828456104944501,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_lr_cal_b": {
+    "live": {
+      "parameter": 24.06289821535612,
+      "constant": null,
+      "accuracy": 0.7586558044806517,
+      "avg_cost_usd": 0.0020287231424471535,
+      "large_fraction": 0.994908350305499,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 25.613294038161307,
+      "constant": null,
+      "accuracy": 0.8461150353178607,
+      "avg_cost_usd": 0.002361609644745625,
+      "large_fraction": 0.9616548940464178,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_hgb_raw_a": {
+    "live": {
+      "parameter": 0.86,
+      "constant": null,
+      "accuracy": 0.7505091649694501,
+      "avg_cost_usd": 0.0019064893631989797,
+      "large_fraction": 0.9103869653767821,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.88,
+      "constant": null,
+      "accuracy": 0.8440968718466195,
+      "avg_cost_usd": 0.0024081943108668876,
+      "large_fraction": 0.9192734611503531,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_hgb_raw_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_hgb_cal_a": {
+    "live": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.7586558044806517,
+      "avg_cost_usd": 0.002042615176344134,
+      "large_fraction": 0.9979633401221996,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.8461150353178607,
+      "avg_cost_usd": 0.002437629478458421,
+      "large_fraction": 0.9445005045408678,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_hgb_cal_b": {
+    "live": {
+      "parameter": 30.29339404472834,
+      "constant": null,
+      "accuracy": 0.754582484725051,
+      "avg_cost_usd": 0.0019804626384941184,
+      "large_fraction": 0.9714867617107943,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 20.345362638806634,
+      "constant": null,
+      "accuracy": 0.8451059535822402,
+      "avg_cost_usd": 0.0023363643351284407,
+      "large_fraction": 0.9439959636730575,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_gain_ridge_b": {
+    "live": {
+      "parameter": 12.06001738960896,
+      "constant": null,
+      "accuracy": 0.7525458248472505,
+      "avg_cost_usd": 0.0019746261650586284,
+      "large_fraction": 0.9562118126272913,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 16.160895989708617,
+      "constant": null,
+      "accuracy": 0.8410696266397578,
+      "avg_cost_usd": 0.002391380670335695,
+      "large_fraction": 0.9399596367305751,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_gain_hgb_b": {
+    "live": {
+      "parameter": 15.18266235845828,
+      "constant": null,
+      "accuracy": 0.7505091649694501,
+      "avg_cost_usd": 0.0019295632610737104,
+      "large_fraction": 0.9175152749490835,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 16.160895989708617,
+      "constant": null,
+      "accuracy": 0.8395560040363269,
+      "avg_cost_usd": 0.0022987502904622354,
+      "large_fraction": 0.9011099899091827,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "tool_joint_hgb_b": {
+    "live": {
+      "parameter": 15.18266235845828,
+      "constant": null,
+      "accuracy": 0.7515274949083504,
+      "avg_cost_usd": 0.0019895272797172147,
+      "large_fraction": 0.9511201629327902,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 16.160895989708617,
+      "constant": null,
+      "accuracy": 0.8420787083753785,
+      "avg_cost_usd": 0.0022900115428008596,
+      "large_fraction": 0.9031281533804238,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_lr_raw_a": {
+    "live": {
+      "parameter": 0.86,
+      "constant": null,
+      "accuracy": 0.7515274949083504,
+      "avg_cost_usd": 0.0019639511222482465,
+      "large_fraction": 0.9511201629327902,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.9,
+      "constant": null,
+      "accuracy": 0.8415741675075681,
+      "avg_cost_usd": 0.0023100915830128843,
+      "large_fraction": 0.8647830474268415,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_lr_raw_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 1.019683601808715,
+      "constant": null,
+      "accuracy": 0.8395560040363269,
+      "avg_cost_usd": 0.0023759893054229528,
+      "large_fraction": 0.9167507568113017,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_lr_cal_a": {
+    "live": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.754582484725051,
+      "avg_cost_usd": 0.0019771342131262833,
+      "large_fraction": 0.9592668024439919,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.84,
+      "constant": null,
+      "accuracy": 0.8435923309788093,
+      "avg_cost_usd": 0.002383997052779027,
+      "large_fraction": 0.9197780020181635,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_lr_cal_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": null,
+      "accuracy": 0.7515274949083504,
+      "avg_cost_usd": 0.0019081695240154646,
+      "large_fraction": 0.9103869653767821,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 8.099634754020144,
+      "constant": null,
+      "accuracy": 0.8395560040363269,
+      "avg_cost_usd": 0.0023808625740096134,
+      "large_fraction": 0.91372351160444,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_hgb_raw_a": {
+    "live": {
+      "parameter": 0.88,
+      "constant": null,
+      "accuracy": 0.7535641547861507,
+      "avg_cost_usd": 0.0018719861211915299,
+      "large_fraction": 0.8879837067209776,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.9,
+      "constant": null,
+      "accuracy": 0.843087790110999,
+      "avg_cost_usd": 0.0023023020424760518,
+      "large_fraction": 0.8557013118062563,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_hgb_raw_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_hgb_cal_a": {
+    "live": {
+      "parameter": 0.86,
+      "constant": null,
+      "accuracy": 0.7566191446028513,
+      "avg_cost_usd": 0.0018945325497962133,
+      "large_fraction": 0.9042769857433809,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.86,
+      "constant": null,
+      "accuracy": 0.8435923309788093,
+      "avg_cost_usd": 0.00231255175407765,
+      "large_fraction": 0.8763874873864783,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_hgb_cal_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_gain_ridge_b": {
+    "live": {
+      "parameter": 3.029339404472834,
+      "constant": null,
+      "accuracy": 0.7525458248472505,
+      "avg_cost_usd": 0.0019293533704189125,
+      "large_fraction": 0.9307535641547862,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 5.110524035656032,
+      "constant": null,
+      "accuracy": 0.8395560040363269,
+      "avg_cost_usd": 0.0023764078871728097,
+      "large_fraction": 0.9202825428859738,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_gain_hgb_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  },
+  "extended_joint_hgb_b": {
+    "live": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.7596741344195519,
+      "avg_cost_usd": 0.0020460014281608934,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.7496741344195519,
+      "selection_n": 982
+    },
+    "all": {
+      "parameter": 0.0,
+      "constant": true,
+      "accuracy": 0.8491422805247225,
+      "avg_cost_usd": 0.002521667691204477,
+      "large_fraction": 1.0,
+      "accuracy_target": 0.8391422805247225,
+      "selection_n": 1982
+    }
+  }
+}

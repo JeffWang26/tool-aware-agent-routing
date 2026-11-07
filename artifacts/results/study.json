@@ -1,0 +1,858 @@
+{
+  "primary": "tol_0.01",
+  "billing_basis": "active_compute_estimate",
+  "runs": {
+    "tol_0": {
+      "synthetic": false,
+      "config": {
+        "provider": {
+          "name": "modal",
+          "app_name": "tool-router-v2",
+          "class_name": "Model"
+        },
+        "small": {
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+        },
+        "large": {
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+        },
+        "billing": {
+          "basis": "active_compute_estimate",
+          "gpu_per_second": 0.000694,
+          "cpu_cores": 4,
+          "cpu_per_core_second": 1.31e-05,
+          "memory_gib": 96,
+          "memory_per_gib_second": 2.22e-06,
+          "request_timeout_seconds": 180,
+          "rates_checked": "2026-11-06",
+          "source": "https://modal.com/pricing"
+        },
+        "request_options": {
+          "token_parameter": "max_tokens",
+          "tool_name_style": "native",
+          "temperature": 0,
+          "parallel_tool_calls": true
+        },
+        "max_completion_tokens": 2048,
+        "seed": 42,
+        "accuracy_tolerance": 0,
+        "feature_version": "extended_v2"
+      },
+      "tasks_sha256": "f3c70172e0fe65703ab73eed95c128b7bc9d61c99e82f0638c95fc2d80258f01",
+      "n": 2309,
+      "features": [
+        "query_length",
+        "num_tools",
+        "num_parameters",
+        "num_required",
+        "schema_length",
+        "max_schema_depth",
+        "num_object_fields",
+        "num_array_fields",
+        "num_enum_fields",
+        "num_optional_fields",
+        "max_tool_description_similarity",
+        "shared_parameter_ratio",
+        "query_tool_best_similarity",
+        "query_tool_similarity_margin"
+      ],
+      "splits": {
+        "train": {
+          "n": 1982,
+          "groups": 379,
+          "categories": {
+            "multiple": 1020,
+            "parallel": 211,
+            "parallel_multiple": 213,
+            "simple": 538
+          }
+        },
+        "validation": {
+          "n": 130,
+          "groups": 28,
+          "categories": {
+            "multiple": 77,
+            "parallel": 1,
+            "parallel_multiple": 4,
+            "simple": 48
+          }
+        },
+        "test": {
+          "n": 197,
+          "groups": 53,
+          "categories": {
+            "multiple": 120,
+            "parallel": 3,
+            "parallel_multiple": 7,
+            "simple": 67
+          }
+        }
+      },
+      "validation_accuracy_target": 0.7,
+      "selected": {
+        "query_a": {
+          "parameter": 0.78,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_a",
+            "parameter": 0.78,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002256588916587964,
+            "large_fraction": 1.0
+          }
+        },
+        "query_b": {
+          "parameter": 32.2452267443973,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_b",
+            "parameter": 32.2452267443973,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002089934629669375,
+            "large_fraction": 0.9384615384615385
+          }
+        },
+        "tool_a": {
+          "parameter": 0.86,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_a",
+            "parameter": 0.86,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002191880498999196,
+            "large_fraction": 0.9461538461538461
+          }
+        },
+        "tool_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.7076923076923077,
+            "avg_cost_usd": 0.0017138963909634707,
+            "large_fraction": 0.6923076923076923
+          }
+        },
+        "extended_a": {
+          "parameter": 0.96,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "extended_a",
+            "parameter": 0.96,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002256588916587964,
+            "large_fraction": 1.0
+          }
+        },
+        "extended_b": {
+          "parameter": 25.613294038161307,
+          "validation_target_met": false,
+          "validation_metrics": {
+            "method": "extended_b",
+            "parameter": 25.613294038161307,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.001991673022131456,
+            "large_fraction": 0.8615384615384616
+          }
+        },
+        "without_num_tools_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_tools_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0015958264762383136,
+            "large_fraction": 0.6230769230769231
+          }
+        },
+        "without_num_parameters_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_parameters_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0017585751646278104,
+            "large_fraction": 0.7076923076923077
+          }
+        },
+        "without_num_required_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_required_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0019438798831942533,
+            "large_fraction": 0.8461538461538461
+          }
+        },
+        "without_schema_length_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_schema_length_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.7076923076923077,
+            "avg_cost_usd": 0.0016624551296768695,
+            "large_fraction": 0.6615384615384615
+          }
+        }
+      },
+      "paired_outcomes": {
+        "small_0_large_0": 306,
+        "small_0_large_1": 315,
+        "small_1_large_0": 82,
+        "small_1_large_1": 1606
+      },
+      "versions": {
+        "python": "3.12.14",
+        "numpy": "2.5.4",
+        "sklearn": "1.9.1"
+      }
+    },
+    "tol_0.005": {
+      "synthetic": false,
+      "config": {
+        "provider": {
+          "name": "modal",
+          "app_name": "tool-router-v2",
+          "class_name": "Model"
+        },
+        "small": {
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+        },
+        "large": {
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+        },
+        "billing": {
+          "basis": "active_compute_estimate",
+          "gpu_per_second": 0.000694,
+          "cpu_cores": 4,
+          "cpu_per_core_second": 1.31e-05,
+          "memory_gib": 96,
+          "memory_per_gib_second": 2.22e-06,
+          "request_timeout_seconds": 180,
+          "rates_checked": "2026-11-06",
+          "source": "https://modal.com/pricing"
+        },
+        "request_options": {
+          "token_parameter": "max_tokens",
+          "tool_name_style": "native",
+          "temperature": 0,
+          "parallel_tool_calls": true
+        },
+        "max_completion_tokens": 2048,
+        "seed": 42,
+        "accuracy_tolerance": 0.005,
+        "feature_version": "extended_v2"
+      },
+      "tasks_sha256": "f3c70172e0fe65703ab73eed95c128b7bc9d61c99e82f0638c95fc2d80258f01",
+      "n": 2309,
+      "features": [
+        "query_length",
+        "num_tools",
+        "num_parameters",
+        "num_required",
+        "schema_length",
+        "max_schema_depth",
+        "num_object_fields",
+        "num_array_fields",
+        "num_enum_fields",
+        "num_optional_fields",
+        "max_tool_description_similarity",
+        "shared_parameter_ratio",
+        "query_tool_best_similarity",
+        "query_tool_similarity_margin"
+      ],
+      "splits": {
+        "train": {
+          "n": 1982,
+          "groups": 379,
+          "categories": {
+            "multiple": 1020,
+            "parallel": 211,
+            "parallel_multiple": 213,
+            "simple": 538
+          }
+        },
+        "validation": {
+          "n": 130,
+          "groups": 28,
+          "categories": {
+            "multiple": 77,
+            "parallel": 1,
+            "parallel_multiple": 4,
+            "simple": 48
+          }
+        },
+        "test": {
+          "n": 197,
+          "groups": 53,
+          "categories": {
+            "multiple": 120,
+            "parallel": 3,
+            "parallel_multiple": 7,
+            "simple": 67
+          }
+        }
+      },
+      "validation_accuracy_target": 0.695,
+      "selected": {
+        "query_a": {
+          "parameter": 0.78,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_a",
+            "parameter": 0.78,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002256588916587964,
+            "large_fraction": 1.0
+          }
+        },
+        "query_b": {
+          "parameter": 32.2452267443973,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_b",
+            "parameter": 32.2452267443973,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002089934629669375,
+            "large_fraction": 0.9384615384615385
+          }
+        },
+        "tool_a": {
+          "parameter": 0.86,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_a",
+            "parameter": 0.86,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002191880498999196,
+            "large_fraction": 0.9461538461538461
+          }
+        },
+        "tool_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.7076923076923077,
+            "avg_cost_usd": 0.0017138963909634707,
+            "large_fraction": 0.6923076923076923
+          }
+        },
+        "extended_a": {
+          "parameter": 0.96,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "extended_a",
+            "parameter": 0.96,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002256588916587964,
+            "large_fraction": 1.0
+          }
+        },
+        "extended_b": {
+          "parameter": 25.613294038161307,
+          "validation_target_met": false,
+          "validation_metrics": {
+            "method": "extended_b",
+            "parameter": 25.613294038161307,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.001991673022131456,
+            "large_fraction": 0.8615384615384616
+          }
+        },
+        "without_num_tools_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_tools_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0015958264762383136,
+            "large_fraction": 0.6230769230769231
+          }
+        },
+        "without_num_parameters_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_parameters_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0017585751646278104,
+            "large_fraction": 0.7076923076923077
+          }
+        },
+        "without_num_required_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_required_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0019438798831942533,
+            "large_fraction": 0.8461538461538461
+          }
+        },
+        "without_schema_length_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_schema_length_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.7076923076923077,
+            "avg_cost_usd": 0.0016624551296768695,
+            "large_fraction": 0.6615384615384615
+          }
+        }
+      },
+      "paired_outcomes": {
+        "small_0_large_0": 306,
+        "small_0_large_1": 315,
+        "small_1_large_0": 82,
+        "small_1_large_1": 1606
+      },
+      "versions": {
+        "python": "3.12.14",
+        "numpy": "2.5.4",
+        "sklearn": "1.9.1"
+      }
+    },
+    "tol_0.01": {
+      "synthetic": false,
+      "config": {
+        "provider": {
+          "name": "modal",
+          "app_name": "tool-router-v2",
+          "class_name": "Model"
+        },
+        "small": {
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+        },
+        "large": {
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+        },
+        "billing": {
+          "basis": "active_compute_estimate",
+          "gpu_per_second": 0.000694,
+          "cpu_cores": 4,
+          "cpu_per_core_second": 1.31e-05,
+          "memory_gib": 96,
+          "memory_per_gib_second": 2.22e-06,
+          "request_timeout_seconds": 180,
+          "rates_checked": "2026-11-06",
+          "source": "https://modal.com/pricing"
+        },
+        "request_options": {
+          "token_parameter": "max_tokens",
+          "tool_name_style": "native",
+          "temperature": 0,
+          "parallel_tool_calls": true
+        },
+        "max_completion_tokens": 2048,
+        "seed": 42,
+        "accuracy_tolerance": 0.01,
+        "feature_version": "extended_v2"
+      },
+      "tasks_sha256": "f3c70172e0fe65703ab73eed95c128b7bc9d61c99e82f0638c95fc2d80258f01",
+      "n": 2309,
+      "features": [
+        "query_length",
+        "num_tools",
+        "num_parameters",
+        "num_required",
+        "schema_length",
+        "max_schema_depth",
+        "num_object_fields",
+        "num_array_fields",
+        "num_enum_fields",
+        "num_optional_fields",
+        "max_tool_description_similarity",
+        "shared_parameter_ratio",
+        "query_tool_best_similarity",
+        "query_tool_similarity_margin"
+      ],
+      "splits": {
+        "train": {
+          "n": 1982,
+          "groups": 379,
+          "categories": {
+            "multiple": 1020,
+            "parallel": 211,
+            "parallel_multiple": 213,
+            "simple": 538
+          }
+        },
+        "validation": {
+          "n": 130,
+          "groups": 28,
+          "categories": {
+            "multiple": 77,
+            "parallel": 1,
+            "parallel_multiple": 4,
+            "simple": 48
+          }
+        },
+        "test": {
+          "n": 197,
+          "groups": 53,
+          "categories": {
+            "multiple": 120,
+            "parallel": 3,
+            "parallel_multiple": 7,
+            "simple": 67
+          }
+        }
+      },
+      "validation_accuracy_target": 0.69,
+      "selected": {
+        "query_a": {
+          "parameter": 0.78,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_a",
+            "parameter": 0.78,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002256588916587964,
+            "large_fraction": 1.0
+          }
+        },
+        "query_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.0018710037066712838,
+            "large_fraction": 0.8384615384615385
+          }
+        },
+        "tool_a": {
+          "parameter": 0.86,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_a",
+            "parameter": 0.86,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002191880498999196,
+            "large_fraction": 0.9461538461538461
+          }
+        },
+        "tool_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.0015960923424756114,
+            "large_fraction": 0.6230769230769231
+          }
+        },
+        "extended_a": {
+          "parameter": 0.9400000000000001,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "extended_a",
+            "parameter": 0.9400000000000001,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.002240488155502787,
+            "large_fraction": 0.9846153846153847
+          }
+        },
+        "extended_b": {
+          "parameter": 25.613294038161307,
+          "validation_target_met": false,
+          "validation_metrics": {
+            "method": "extended_b",
+            "parameter": 25.613294038161307,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.001991673022131456,
+            "large_fraction": 0.8615384615384616
+          }
+        },
+        "without_num_tools_b": {
+          "parameter": 64.33768576072261,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_tools_b",
+            "parameter": 64.33768576072261,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.0014907329857869699,
+            "large_fraction": 0.5692307692307692
+          }
+        },
+        "without_num_parameters_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_parameters_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.0017585751646278104,
+            "large_fraction": 0.7076923076923077
+          }
+        },
+        "without_num_required_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_required_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.001649957537680053,
+            "large_fraction": 0.6615384615384615
+          }
+        },
+        "without_schema_length_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_schema_length_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.001527234690951481,
+            "large_fraction": 0.5846153846153846
+          }
+        }
+      },
+      "paired_outcomes": {
+        "small_0_large_0": 306,
+        "small_0_large_1": 315,
+        "small_1_large_0": 82,
+        "small_1_large_1": 1606
+      },
+      "versions": {
+        "python": "3.12.14",
+        "numpy": "2.5.4",
+        "sklearn": "1.9.1"
+      }
+    },
+    "tol_0.02": {
+      "synthetic": false,
+      "config": {
+        "provider": {
+          "name": "modal",
+          "app_name": "tool-router-v2",
+          "class_name": "Model"
+        },
+        "small": {
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+        },
+        "large": {
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+        },
+        "billing": {
+          "basis": "active_compute_estimate",
+          "gpu_per_second": 0.000694,
+          "cpu_cores": 4,
+          "cpu_per_core_second": 1.31e-05,
+          "memory_gib": 96,
+          "memory_per_gib_second": 2.22e-06,
+          "request_timeout_seconds": 180,
+          "rates_checked": "2026-11-06",
+          "source": "https://modal.com/pricing"
+        },
+        "request_options": {
+          "token_parameter": "max_tokens",
+          "tool_name_style": "native",
+          "temperature": 0,
+          "parallel_tool_calls": true
+        },
+        "max_completion_tokens": 2048,
+        "seed": 42,
+        "accuracy_tolerance": 0.02,
+        "feature_version": "extended_v2"
+      },
+      "tasks_sha256": "f3c70172e0fe65703ab73eed95c128b7bc9d61c99e82f0638c95fc2d80258f01",
+      "n": 2309,
+      "features": [
+        "query_length",
+        "num_tools",
+        "num_parameters",
+        "num_required",
+        "schema_length",
+        "max_schema_depth",
+        "num_object_fields",
+        "num_array_fields",
+        "num_enum_fields",
+        "num_optional_fields",
+        "max_tool_description_similarity",
+        "shared_parameter_ratio",
+        "query_tool_best_similarity",
+        "query_tool_similarity_margin"
+      ],
+      "splits": {
+        "train": {
+          "n": 1982,
+          "groups": 379,
+          "categories": {
+            "multiple": 1020,
+            "parallel": 211,
+            "parallel_multiple": 213,
+            "simple": 538
+          }
+        },
+        "validation": {
+          "n": 130,
+          "groups": 28,
+          "categories": {
+            "multiple": 77,
+            "parallel": 1,
+            "parallel_multiple": 4,
+            "simple": 48
+          }
+        },
+        "test": {
+          "n": 197,
+          "groups": 53,
+          "categories": {
+            "multiple": 120,
+            "parallel": 3,
+            "parallel_multiple": 7,
+            "simple": 67
+          }
+        }
+      },
+      "validation_accuracy_target": 0.6799999999999999,
+      "selected": {
+        "query_a": {
+          "parameter": 0.78,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_a",
+            "parameter": 0.78,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002256588916587964,
+            "large_fraction": 1.0
+          }
+        },
+        "query_b": {
+          "parameter": 40.59433535758668,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "query_b",
+            "parameter": 40.59433535758668,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.0018710037066712838,
+            "large_fraction": 0.8384615384615385
+          }
+        },
+        "tool_a": {
+          "parameter": 0.86,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_a",
+            "parameter": 0.86,
+            "accuracy": 0.7,
+            "avg_cost_usd": 0.002191880498999196,
+            "large_fraction": 0.9461538461538461
+          }
+        },
+        "tool_b": {
+          "parameter": 64.33768576072261,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "tool_b",
+            "parameter": 64.33768576072261,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.001467001624866625,
+            "large_fraction": 0.5615384615384615
+          }
+        },
+        "extended_a": {
+          "parameter": 0.78,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "extended_a",
+            "parameter": 0.78,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.0017978588069844832,
+            "large_fraction": 0.6923076923076923
+          }
+        },
+        "extended_b": {
+          "parameter": 25.613294038161307,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "extended_b",
+            "parameter": 25.613294038161307,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.001991673022131456,
+            "large_fraction": 0.8615384615384616
+          }
+        },
+        "without_num_tools_b": {
+          "parameter": 64.33768576072261,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_tools_b",
+            "parameter": 64.33768576072261,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.0014907329857869699,
+            "large_fraction": 0.5692307692307692
+          }
+        },
+        "without_num_parameters_b": {
+          "parameter": 64.33768576072261,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_parameters_b",
+            "parameter": 64.33768576072261,
+            "accuracy": 0.6846153846153846,
+            "avg_cost_usd": 0.0014762565646670642,
+            "large_fraction": 0.5538461538461539
+          }
+        },
+        "without_num_required_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_num_required_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.001649957537680053,
+            "large_fraction": 0.6615384615384615
+          }
+        },
+        "without_schema_length_b": {
+          "parameter": 51.105240356560316,
+          "validation_target_met": true,
+          "validation_metrics": {
+            "method": "without_schema_length_b",
+            "parameter": 51.105240356560316,
+            "accuracy": 0.6923076923076923,
+            "avg_cost_usd": 0.001527234690951481,
+            "large_fraction": 0.5846153846153846
+          }
+        }
+      },
+      "paired_outcomes": {
+        "small_0_large_0": 306,
+        "small_0_large_1": 315,
+        "small_1_large_0": 82,
+        "small_1_large_1": 1606
+      },
+      "versions": {
+        "python": "3.12.14",
+        "numpy": "2.5.4",
+        "sklearn": "1.9.1"
+      }
+    }
+  }
+}

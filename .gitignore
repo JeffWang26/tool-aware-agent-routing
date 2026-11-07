@@ -1,0 +1,19 @@
+# Local environments and generated Python files
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+
+# Credentials and local overrides
+.env
+.env.*
+!.env.example
+
+# Rebuildable report previews, compiler files, and duplicate archives
+/report/tmp/
+/report/output/
+/report/*.zip
+
+# Preserve valid ledgers; omit the known corrupt download backup
+/artifacts/ledger_export_backup_*.txt

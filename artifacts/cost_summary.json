@@ -1,0 +1,81 @@
+{
+  "containers": [
+    {
+      "container_id": "5b659e2e5ee74948a7cbdf82f9988c6b",
+      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "successful_requests": 200,
+      "failed_requests": 0,
+      "active_seconds": 709.7957529700008,
+      "startup_seconds": 61.236960375,
+      "observed_lifetime_seconds": 1283.893649055,
+      "other_seconds_including_startup_idle_failures_logging": 574.0978960849992,
+      "observed_lifetime_cost_estimate_usd": 1.2319216341412536,
+      "lifecycle_complete": true
+    },
+    {
+      "container_id": "16d419c354664096b9889ef512c97816",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "successful_requests": 3,
+      "failed_requests": 0,
+      "active_seconds": 3.0530681700000173,
+      "startup_seconds": 130.20796714800002,
+      "observed_lifetime_seconds": 230.28483553200002,
+      "other_seconds_including_startup_idle_failures_logging": 227.231767362,
+      "observed_lifetime_cost_estimate_usd": 0.22096290538966465,
+      "lifecycle_complete": true
+    },
+    {
+      "container_id": "0ab6c51fb3c84e6e8a6d27c406e6d5b7",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "successful_requests": 200,
+      "failed_requests": 0,
+      "active_seconds": 302.68971924899927,
+      "startup_seconds": 49.355731617,
+      "observed_lifetime_seconds": 933.379896316,
+      "other_seconds_including_startup_idle_failures_logging": 630.6901770670007,
+      "observed_lifetime_cost_estimate_usd": 0.8955966781131283,
+      "lifecycle_complete": true
+    },
+    {
+      "container_id": "cbbcd0ed3bd24e6291541c14db42b2f4",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "successful_requests": 2109,
+      "failed_requests": 0,
+      "active_seconds": 1057.5729073270122,
+      "startup_seconds": 137.726491249,
+      "observed_lifetime_seconds": 8954.713896705,
+      "other_seconds_including_startup_idle_failures_logging": 7897.140989377987,
+      "observed_lifetime_cost_estimate_usd": 8.592227078166381,
+      "lifecycle_complete": true
+    },
+    {
+      "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "successful_requests": 3,
+      "failed_requests": 0,
+      "active_seconds": 4.6632764320000035,
+      "startup_seconds": 217.883954894,
+      "observed_lifetime_seconds": 343.28358793499996,
+      "other_seconds_including_startup_idle_failures_logging": 338.6203115029999,
+      "observed_lifetime_cost_estimate_usd": 0.3293874682953911,
+      "lifecycle_complete": true
+    },
+    {
+      "container_id": "e8adc452730048f8a0d070cfc068bc47",
+      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "successful_requests": 2109,
+      "failed_requests": 0,
+      "active_seconds": 5257.506801157008,
+      "startup_seconds": 58.911119176999996,
+      "observed_lifetime_seconds": 9036.367323,
+      "other_seconds_including_startup_idle_failures_logging": 3778.860521842992,
+      "observed_lifetime_cost_estimate_usd": 8.67057517376496,
+      "lifecycle_complete": true
+    }
+  ],
+  "active_cost_estimate_usd": 7.038349329160673,
+  "observed_lifetime_cost_estimate_usd": 19.940670937870777,
+  "incomplete_containers": 0,
+  "actual_invoice_usd_user_supplied": null,
+  "note": "Lifetime telemetry may miss allocation/image loading or forced termination. CPU/memory usage may differ from reservation. Storage/network and failed containers may be omitted. Compare with Modal billing; these are estimates."
+}

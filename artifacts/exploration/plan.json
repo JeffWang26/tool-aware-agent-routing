@@ -1,0 +1,100 @@
+{
+  "status": "EXPLORATORY: original test already inspected before this extension",
+  "config": {
+    "provider": {
+      "name": "modal",
+      "app_name": "tool-router-v2",
+      "class_name": "Model"
+    },
+    "small": {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "large": {
+      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+    },
+    "billing": {
+      "basis": "active_compute_estimate",
+      "gpu_per_second": 0.000694,
+      "cpu_cores": 4,
+      "cpu_per_core_second": 1.31e-05,
+      "memory_gib": 96,
+      "memory_per_gib_second": 2.22e-06,
+      "request_timeout_seconds": 180,
+      "rates_checked": "2026-11-06",
+      "source": "https://modal.com/pricing"
+    },
+    "request_options": {
+      "token_parameter": "max_tokens",
+      "tool_name_style": "native",
+      "temperature": 0,
+      "parallel_tool_calls": true
+    },
+    "max_completion_tokens": 2048,
+    "seed": 42,
+    "accuracy_tolerance": 0.01,
+    "feature_version": "extended_v2"
+  },
+  "tasks_sha256": "f3c70172e0fe65703ab73eed95c128b7bc9d61c99e82f0638c95fc2d80258f01",
+  "observations_sha256": "3f91f0b87c0f2a40095830cfcfbe2177e487ca1cac85b44212caa6905ceb5b85",
+  "code_sha256": "e0d4e05ad32f87b50917dd99f74cb44de2deb61f3cc38dd53638e2ef2010f295",
+  "selection": "Five-fold group OOF on original training set; primary thresholds use 982 Live training tasks; all-1982 sensitivity also saved. External validation/test never select methods or thresholds.",
+  "calibration": "Nested four-fold group OOF within each outer training fold, then sigmoid/logit calibration; final calibrator fits full-training group OOF scores.",
+  "families": {
+    "query": [
+      0
+    ],
+    "tool": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "extended": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "pair_models": [
+    "lr_raw",
+    "lr_cal",
+    "hgb_raw",
+    "hgb_cal"
+  ],
+  "gain_models": [
+    "gain_ridge",
+    "gain_hgb",
+    "joint_hgb"
+  ],
+  "tolerance": 0.01,
+  "bootstrap_repetitions": 10000,
+  "fixed_hgb": {
+    "iterations": 80,
+    "max_leaf_nodes": 7,
+    "max_depth": 3,
+    "min_samples_leaf": 30,
+    "l2": 5,
+    "learning_rate": 0.05,
+    "early_stopping": false
+  },
+  "seed": 42,
+  "no_cloud_calls": true,
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.9.1"
+  }
+}

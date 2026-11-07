@@ -1,0 +1,6 @@
+{
+  "acl_repository": "https://github.com/acl-org/acl-style-files",
+  "acl_commit": "d5adc823ff0f80f98c80405ca0ab66c68e684409",
+  "tectonic_release": "tectonic@0.17.0",
+  "tectonic_asset": "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-aarch64-apple-darwin.tar.gz"
+}

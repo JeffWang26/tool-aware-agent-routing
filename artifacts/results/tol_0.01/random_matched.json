@@ -1,0 +1,92 @@
+[
+  {
+    "method": "query_a",
+    "large_calls": 196,
+    "random_expected_accuracy": 0.7454456440516375,
+    "random_expected_avg_cost_usd": 0.0021968543437482064,
+    "router_accuracy": 0.7461928934010152,
+    "router_avg_cost_usd": 0.00223151040503427,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "query_b",
+    "large_calls": 180,
+    "random_expected_accuracy": 0.7334896544615939,
+    "random_expected_avg_cost_usd": 0.002061713804146789,
+    "router_accuracy": 0.7309644670050761,
+    "router_avg_cost_usd": 0.001932915578254516,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "tool_a",
+    "large_calls": 185,
+    "random_expected_accuracy": 0.7372259012084825,
+    "random_expected_avg_cost_usd": 0.002103945222772232,
+    "router_accuracy": 0.7360406091370558,
+    "router_avg_cost_usd": 0.0021487215966950607,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "tool_b",
+    "large_calls": 144,
+    "random_expected_accuracy": 0.706588677883996,
+    "random_expected_avg_cost_usd": 0.0017576475900435986,
+    "router_accuracy": 0.7106598984771574,
+    "router_avg_cost_usd": 0.0017313909357099008,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "extended_a",
+    "large_calls": 193,
+    "random_expected_accuracy": 0.7432038960035043,
+    "random_expected_avg_cost_usd": 0.002171515492572941,
+    "router_accuracy": 0.7461928934010152,
+    "router_avg_cost_usd": 0.002182363688223805,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "extended_b",
+    "large_calls": 177,
+    "random_expected_accuracy": 0.7312479064134608,
+    "random_expected_avg_cost_usd": 0.002036374952971523,
+    "router_accuracy": 0.7309644670050761,
+    "router_avg_cost_usd": 0.0020384551408308763,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "without_num_tools_b",
+    "large_calls": 113,
+    "random_expected_accuracy": 0.6834239480532865,
+    "random_expected_avg_cost_usd": 0.0014958127945658521,
+    "router_accuracy": 0.700507614213198,
+    "router_avg_cost_usd": 0.0014529780839606008,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "without_num_parameters_b",
+    "large_calls": 164,
+    "random_expected_accuracy": 0.7215336648715504,
+    "random_expected_avg_cost_usd": 0.0019265732645453709,
+    "router_accuracy": 0.7208121827411168,
+    "router_avg_cost_usd": 0.0018389570562721404,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "without_num_required_b",
+    "large_calls": 150,
+    "random_expected_accuracy": 0.7110721739802623,
+    "random_expected_avg_cost_usd": 0.0018083252923941303,
+    "router_accuracy": 0.7055837563451777,
+    "router_avg_cost_usd": 0.0016853911825650283,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  },
+  {
+    "method": "without_schema_length_b",
+    "large_calls": 137,
+    "random_expected_accuracy": 0.7013579324383518,
+    "random_expected_avg_cost_usd": 0.0016985236039679787,
+    "router_accuracy": 0.7106598984771574,
+    "router_avg_cost_usd": 0.001689112370896786,
+    "note": "Matched call count, not equal dollars; random baseline uses no outcome information to select tasks"
+  }
+]

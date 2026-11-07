@@ -1,0 +1,25 @@
+{
+  "n": 200,
+  "models": {
+    "small": {
+      "accuracy": 0.855,
+      "active_usd_per_1000": 1.4521841970689988,
+      "truncated": 0,
+      "parse_errors": 0
+    },
+    "large": {
+      "accuracy": 0.965,
+      "active_usd_per_1000": 3.405316104448876,
+      "truncated": 0,
+      "parse_errors": 0
+    }
+  },
+  "outcomes": {
+    "small_0_large_0": 6,
+    "small_0_large_1": 23,
+    "small_1_large_0": 1,
+    "small_1_large_1": 170
+  },
+  "remaining_active_cost_extrapolation_usd": 10.244468135901196,
+  "note": "Pilot extrapolation only; excludes cold starts, idle, failures, storage. Difference in accuracy alone does not prove routing works."
+}

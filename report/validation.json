@@ -1,0 +1,14 @@
+{
+  "main_pages": 8,
+  "reference_pages": 1,
+  "appendix_pages": 2,
+  "total_pages": 11,
+  "required_sections_verified": true,
+  "overfull_boxes": 0,
+  "unresolved_references": 0,
+  "paid_model_calls_for_report": 0,
+  "protected_data_and_numerical_files_unchanged": 96,
+  "author_and_named_contributions_pending": true,
+  "pdf_sha256": "8a2d8aa700ebc65ed239ff0617451b9eccddbfda9beec4ce196def5eee157fa3",
+  "visual_review": "All pages reviewed; revised figures and appendix re-rendered. No clipping, overlap, unresolved references, or overfull boxes."
+}

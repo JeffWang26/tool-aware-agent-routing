@@ -1,0 +1,83 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra,
+  Zhou, Gupta, Rajagopal, Kappaganthu, Yang, Upadhyay, Faruqui, and
+  Mausam}]{aggarwal2024automix}
+Pranjal Aggarwal, Aman Madaan, Ankit Anand, Srividya~Pranavi Potharaju, Swaroop
+  Mishra, Pei Zhou, Aditya Gupta, Dheeraj Rajagopal, Karthik Kappaganthu,
+  Yiming Yang, Shyam Upadhyay, Manaal Faruqui, and Mausam. 2024.
+\newblock \href {https://arxiv.org/abs/2310.12963} {{AutoMix}: Automatically
+  mixing language models}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Altman and Bland(1995)}]{altman1995absence}
+Douglas~G. Altman and J.~Martin Bland. 1995.
+\newblock \href {https://doi.org/10.1136/bmj.311.7003.485} {Absence of evidence
+  is not evidence of absence}.
+\newblock \emph{BMJ}, 311(7003):485.
+
+\bibitem[{Chen et~al.(2023)Chen, Zaharia, and Zou}]{chen2023frugal}
+Lingjiao Chen, Matei Zaharia, and James Zou. 2023.
+\newblock \href {https://arxiv.org/abs/2305.05176} {{FrugalGPT}: How to use
+  large language models while reducing cost and improving performance}.
+\newblock \emph{Preprint}, arXiv:2305.05176.
+
+\bibitem[{Guo et~al.(2017)Guo, Pleiss, Sun, and
+  Weinberger}]{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger. 2017.
+\newblock \href {https://proceedings.mlr.press/v70/guo17a.html} {On calibration
+  of modern neural networks}.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research},
+  pages 1321--1330.
+
+\bibitem[{Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica}]{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica. 2023.
+\newblock \href {https://doi.org/10.1145/3600006.3613165} {Efficient memory
+  management for large language model serving with {PagedAttention}}.
+\newblock In \emph{Proceedings of the 29th Symposium on Operating Systems
+  Principles}.
+
+\bibitem[{{Modal}(2026)}]{modalpricing}
+{Modal}. 2026.
+\newblock Modal resource pricing.
+\newblock \url{https://modal.com/pricing}.
+\newblock Resource rates recorded November 6, 2026.
+
+\bibitem[{Ong et~al.(2025)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and
+  Stoica}]{ong2025routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E.
+  Gonzalez, M.~Waleed Kadous, and Ion Stoica. 2025.
+\newblock \href {https://openreview.net/forum?id=8sSqNntaMr} {{RouteLLM}:
+  Learning to route {LLMs} from preference data}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Patil et~al.(2025)Patil, Mao, Yan, Ji, Suresh, Stoica, and
+  Gonzalez}]{patil2025bfcl}
+Shishir~G Patil, Huanzhi Mao, Fanjia Yan, Charlie Cheng-Jie Ji, Vishnu Suresh,
+  Ion Stoica, and Joseph~E. Gonzalez. 2025.
+\newblock \href {https://proceedings.mlr.press/v267/patil25a.html} {The
+  {Berkeley Function Calling Leaderboard (BFCL)}: From tool use to agentic
+  evaluation of large language models}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 48371--48392.
+
+\bibitem[{{Qwen Team}(2025)}]{qwen2025technical}
+{Qwen Team}. 2025.
+\newblock \href {https://arxiv.org/abs/2412.15115} {{Qwen2.5} technical
+  report}.
+\newblock \emph{Preprint}, arXiv:2412.15115.
+
+\bibitem[{Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`i}, Raileanu, Lomeli,
+  Zettlemoyer, Cancedda, and Scialom}]{schick2023toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`i}, Roberta Raileanu, Maria
+  Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. 2023.
+\newblock \href {https://arxiv.org/abs/2302.04761} {{Toolformer}: Language
+  models can teach themselves to use tools}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\end{thebibliography}

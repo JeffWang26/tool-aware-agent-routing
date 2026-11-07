@@ -1,0 +1,633 @@
+{
+  "fingerprint": "5a8826fa665bca5c83bf37cea2f17548bd6694599ecddf44e7af88281e85c20c",
+  "results": [
+    {
+      "case": "single",
+      "role": "small",
+      "passed": true,
+      "response": {
+        "billing_basis": "active_compute_estimate",
+        "compute_measurement": {
+          "active_seconds": 0.6503748760000008,
+          "container_id": "16d419c354664096b9889ef512c97816",
+          "request_id": "c63300c707af45e2a6b5b41f5185611c",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+          "gpu": "A100-80GB",
+          "cpu_cores": 4,
+          "memory_gib": 96,
+          "vllm_version": "0.10.2",
+          "dtype": "bfloat16"
+        },
+        "calls": [
+          {
+            "number.echo": {
+              "value": 7
+            }
+          }
+        ],
+        "parse_error": null,
+        "usage": {
+          "input_tokens": 204,
+          "output_tokens": 20,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0
+        },
+        "cost_usd": 0.0006240477010195207,
+        "latency_seconds": 142.63983741693664,
+        "raw": {
+          "id": "chatcmpl-1b3e8540f02440918d9c1e92a5f692c3",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "chatcmpl-tool-58c48bcd393e4c03881cc1a876e0f951",
+                    "function": {
+                      "arguments": "{\"value\": 7}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  }
+                ],
+                "reasoning_content": null
+              },
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1794007491,
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "object": "chat.completion",
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 204,
+            "total_tokens": 224,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          },
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "kv_transfer_params": null,
+          "modal_measurement": {
+            "active_seconds": 0.6503748760000008,
+            "container_id": "16d419c354664096b9889ef512c97816",
+            "request_id": "c63300c707af45e2a6b5b41f5185611c",
+            "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+            "gpu": "A100-80GB",
+            "cpu_cores": 4,
+            "memory_gib": 96,
+            "vllm_version": "0.10.2",
+            "dtype": "bfloat16"
+          }
+        },
+        "received_at_utc": "2026-11-06T23:24:54.243906+00:00",
+        "response_model": "Qwen/Qwen2.5-3B-Instruct",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "case": "parallel_same",
+      "role": "small",
+      "passed": true,
+      "response": {
+        "billing_basis": "active_compute_estimate",
+        "compute_measurement": {
+          "active_seconds": 1.2246867370000132,
+          "container_id": "16d419c354664096b9889ef512c97816",
+          "request_id": "368bc7c4bd0a4ce2b224645f1ce07a99",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+          "gpu": "A100-80GB",
+          "cpu_cores": 4,
+          "memory_gib": 96,
+          "vllm_version": "0.10.2",
+          "dtype": "bfloat16"
+        },
+        "calls": [
+          {
+            "number.echo": {
+              "value": 7
+            }
+          },
+          {
+            "number.echo": {
+              "value": 9
+            }
+          }
+        ],
+        "parse_error": null,
+        "usage": {
+          "input_tokens": 215,
+          "output_tokens": 40,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0
+        },
+        "cost_usd": 0.0011751114178862527,
+        "latency_seconds": 4.480475874966942,
+        "raw": {
+          "id": "chatcmpl-c038b94401e8423aa2beb6d22ac62e10",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "chatcmpl-tool-211fa7aaf1134ba1bb8c95f11e793664",
+                    "function": {
+                      "arguments": "{\"value\": 7}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  },
+                  {
+                    "id": "chatcmpl-tool-a6280c3aeaad4782b003d2d219da501e",
+                    "function": {
+                      "arguments": "{\"value\": 9}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  }
+                ],
+                "reasoning_content": null
+              },
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1794007495,
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "object": "chat.completion",
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 215,
+            "total_tokens": 255,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          },
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "kv_transfer_params": null,
+          "modal_measurement": {
+            "active_seconds": 1.2246867370000132,
+            "container_id": "16d419c354664096b9889ef512c97816",
+            "request_id": "368bc7c4bd0a4ce2b224645f1ce07a99",
+            "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+            "gpu": "A100-80GB",
+            "cpu_cores": 4,
+            "memory_gib": 96,
+            "vllm_version": "0.10.2",
+            "dtype": "bfloat16"
+          }
+        },
+        "received_at_utc": "2026-11-06T23:24:58.725911+00:00",
+        "response_model": "Qwen/Qwen2.5-3B-Instruct",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "case": "parallel_multiple",
+      "role": "small",
+      "passed": true,
+      "response": {
+        "billing_basis": "active_compute_estimate",
+        "compute_measurement": {
+          "active_seconds": 1.1780065570000033,
+          "container_id": "16d419c354664096b9889ef512c97816",
+          "request_id": "e1db983201a04f2c838994c6250e680f",
+          "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+          "gpu": "A100-80GB",
+          "cpu_cores": 4,
+          "memory_gib": 96,
+          "vllm_version": "0.10.2",
+          "dtype": "bfloat16"
+        },
+        "calls": [
+          {
+            "number.echo": {
+              "value": 7
+            }
+          },
+          {
+            "number.double": {
+              "value": 9
+            }
+          }
+        ],
+        "parse_error": null,
+        "usage": {
+          "input_tokens": 283,
+          "output_tokens": 40,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0
+        },
+        "cost_usd": 0.0011303208515726431,
+        "latency_seconds": 4.70686229201965,
+        "raw": {
+          "id": "chatcmpl-d7b71f90128942788f132c971b9f3600",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "chatcmpl-tool-1216f8604b6f4480aed9198aaafed18c",
+                    "function": {
+                      "arguments": "{\"value\": 7}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  },
+                  {
+                    "id": "chatcmpl-tool-c45121dcc66c47b094c1fa1ed9819009",
+                    "function": {
+                      "arguments": "{\"value\": 9}",
+                      "name": "number_double"
+                    },
+                    "type": "function"
+                  }
+                ],
+                "reasoning_content": null
+              },
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1794007500,
+          "model": "Qwen/Qwen2.5-3B-Instruct",
+          "object": "chat.completion",
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 283,
+            "total_tokens": 323,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          },
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "kv_transfer_params": null,
+          "modal_measurement": {
+            "active_seconds": 1.1780065570000033,
+            "container_id": "16d419c354664096b9889ef512c97816",
+            "request_id": "e1db983201a04f2c838994c6250e680f",
+            "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+            "gpu": "A100-80GB",
+            "cpu_cores": 4,
+            "memory_gib": 96,
+            "vllm_version": "0.10.2",
+            "dtype": "bfloat16"
+          }
+        },
+        "received_at_utc": "2026-11-06T23:25:03.434227+00:00",
+        "response_model": "Qwen/Qwen2.5-3B-Instruct",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "case": "single",
+      "role": "large",
+      "passed": true,
+      "response": {
+        "billing_basis": "active_compute_estimate",
+        "compute_measurement": {
+          "active_seconds": 0.9778518999999903,
+          "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+          "request_id": "bea2b78caa674185942ef6223351297c",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+          "gpu": "A100-80GB",
+          "cpu_cores": 4,
+          "memory_gib": 96,
+          "vllm_version": "0.10.2",
+          "dtype": "bfloat16"
+        },
+        "calls": [
+          {
+            "number.echo": {
+              "value": 7
+            }
+          }
+        ],
+        "parse_error": null,
+        "usage": {
+          "input_tokens": 204,
+          "output_tokens": 20,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0
+        },
+        "cost_usd": 0.0009382684550879906,
+        "latency_seconds": 228.00149516598321,
+        "raw": {
+          "id": "chatcmpl-143eae248b6a4b59b2eb1230b92772c8",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "chatcmpl-tool-327c6cc62512498ba0958a1957f5686c",
+                    "function": {
+                      "arguments": "{\"value\": 7}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  }
+                ],
+                "reasoning_content": null
+              },
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1794007728,
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "object": "chat.completion",
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 204,
+            "total_tokens": 224,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          },
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "kv_transfer_params": null,
+          "modal_measurement": {
+            "active_seconds": 0.9778518999999903,
+            "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+            "request_id": "bea2b78caa674185942ef6223351297c",
+            "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+            "gpu": "A100-80GB",
+            "cpu_cores": 4,
+            "memory_gib": 96,
+            "vllm_version": "0.10.2",
+            "dtype": "bfloat16"
+          }
+        },
+        "received_at_utc": "2026-11-06T23:28:51.439869+00:00",
+        "response_model": "Qwen/Qwen2.5-32B-Instruct",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "case": "parallel_same",
+      "role": "large",
+      "passed": true,
+      "response": {
+        "billing_basis": "active_compute_estimate",
+        "compute_measurement": {
+          "active_seconds": 1.8191251590000093,
+          "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+          "request_id": "8de4617dbff2489498e552a59cceccd1",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+          "gpu": "A100-80GB",
+          "cpu_cores": 4,
+          "memory_gib": 96,
+          "vllm_version": "0.10.2",
+          "dtype": "bfloat16"
+        },
+        "calls": [
+          {
+            "number.echo": {
+              "value": 7
+            }
+          },
+          {
+            "number.echo": {
+              "value": 9
+            }
+          }
+        ],
+        "parse_error": null,
+        "usage": {
+          "input_tokens": 215,
+          "output_tokens": 40,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0
+        },
+        "cost_usd": 0.0017454869725636887,
+        "latency_seconds": 5.122114542056806,
+        "raw": {
+          "id": "chatcmpl-3c07e902d2774a70b6884323260710b2",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "chatcmpl-tool-af82587b14e34de3abdeaf520c7c1b21",
+                    "function": {
+                      "arguments": "{\"value\": 7}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  },
+                  {
+                    "id": "chatcmpl-tool-66089f05a6b74905a708ef04cb7d7c30",
+                    "function": {
+                      "arguments": "{\"value\": 9}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  }
+                ],
+                "reasoning_content": null
+              },
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1794007733,
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "object": "chat.completion",
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 215,
+            "total_tokens": 255,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          },
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "kv_transfer_params": null,
+          "modal_measurement": {
+            "active_seconds": 1.8191251590000093,
+            "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+            "request_id": "8de4617dbff2489498e552a59cceccd1",
+            "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+            "gpu": "A100-80GB",
+            "cpu_cores": 4,
+            "memory_gib": 96,
+            "vllm_version": "0.10.2",
+            "dtype": "bfloat16"
+          }
+        },
+        "received_at_utc": "2026-11-06T23:28:56.563954+00:00",
+        "response_model": "Qwen/Qwen2.5-32B-Instruct",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "case": "parallel_multiple",
+      "role": "large",
+      "passed": true,
+      "response": {
+        "billing_basis": "active_compute_estimate",
+        "compute_measurement": {
+          "active_seconds": 1.866299373000004,
+          "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+          "request_id": "8a2c1ebcc9e54a4cacf285cbf4e75fa0",
+          "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+          "gpu": "A100-80GB",
+          "cpu_cores": 4,
+          "memory_gib": 96,
+          "vllm_version": "0.10.2",
+          "dtype": "bfloat16"
+        },
+        "calls": [
+          {
+            "number.echo": {
+              "value": 7
+            }
+          },
+          {
+            "number.double": {
+              "value": 9
+            }
+          }
+        ],
+        "parse_error": null,
+        "usage": {
+          "input_tokens": 283,
+          "output_tokens": 40,
+          "reasoning_tokens": 0,
+          "cached_input_tokens": 0
+        },
+        "cost_usd": 0.0017907515743809637,
+        "latency_seconds": 5.195228208089247,
+        "raw": {
+          "id": "chatcmpl-81c420f6eb2a4269a7780a4eb2bc886a",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "chatcmpl-tool-39413a6e15ab4e1c807e96845ce378ec",
+                    "function": {
+                      "arguments": "{\"value\": 7}",
+                      "name": "number_echo"
+                    },
+                    "type": "function"
+                  },
+                  {
+                    "id": "chatcmpl-tool-fb24e79ba76c4d48bb1fa9d4143e1e15",
+                    "function": {
+                      "arguments": "{\"value\": 9}",
+                      "name": "number_double"
+                    },
+                    "type": "function"
+                  }
+                ],
+                "reasoning_content": null
+              },
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1794007738,
+          "model": "Qwen/Qwen2.5-32B-Instruct",
+          "object": "chat.completion",
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 283,
+            "total_tokens": 323,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null
+          },
+          "prompt_logprobs": null,
+          "prompt_token_ids": null,
+          "kv_transfer_params": null,
+          "modal_measurement": {
+            "active_seconds": 1.866299373000004,
+            "container_id": "378caa3ec0dc4539867f07fa844d9aea",
+            "request_id": "8a2c1ebcc9e54a4cacf285cbf4e75fa0",
+            "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+            "gpu": "A100-80GB",
+            "cpu_cores": 4,
+            "memory_gib": 96,
+            "vllm_version": "0.10.2",
+            "dtype": "bfloat16"
+          }
+        },
+        "received_at_utc": "2026-11-06T23:29:01.760845+00:00",
+        "response_model": "Qwen/Qwen2.5-32B-Instruct",
+        "finish_reason": "tool_calls"
+      }
+    }
+  ]
+}

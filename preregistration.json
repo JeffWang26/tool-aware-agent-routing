@@ -1,0 +1,25 @@
+{
+  "config_sha256": "9d477107854974ba067a98352fe4b6399acc945f3ac2d7aca7fe8a923e6540e7",
+  "tasks_sha256": "f3c70172e0fe65703ab73eed95c128b7bc9d61c99e82f0638c95fc2d80258f01",
+  "pair": [
+    "Qwen/Qwen2.5-3B-Instruct",
+    "Qwen/Qwen2.5-32B-Instruct"
+  ],
+  "primary_tolerance": 0.01,
+  "sensitivity_tolerances": [
+    0,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "splits": {
+    "train": 1982,
+    "validation": 130,
+    "test": 197
+  },
+  "pilot_n": 200,
+  "pilot_sha256": "86b46bc4df43b720539f41de73c17266dc1ef52b3d182e7bce26946aaf78307f",
+  "primary_cost": "active inference resource estimate; excludes startup, idle, failures, storage",
+  "inference": "Single-turn tool generation; tools never executed",
+  "holdout": "Frozen Live tasks inherited without old model outputs. Exploratory study; prior model selection disclosed."
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "method": "always_small",
+    "large_calls": 0,
+    "accuracy": 0.5989847715736041,
+    "random_expected_accuracy": 0.5989847715736041,
+    "avg_cost_usd": 0.0005413827336308394,
+    "random_expected_avg_cost_usd": 0.0005413827336308394
+  },
+  {
+    "method": "always_large",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "query_lr_raw_a",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "query_lr_raw_b",
+    "large_calls": 187,
+    "accuracy": 0.7360406091370558,
+    "random_expected_accuracy": 0.738720399907238,
+    "avg_cost_usd": 0.002016063492009506,
+    "random_expected_avg_cost_usd": 0.002120837790222409
+  },
+  {
+    "method": "query_lr_cal_a",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "query_lr_cal_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "query_hgb_raw_a",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "query_hgb_raw_b",
+    "large_calls": 185,
+    "accuracy": 0.7309644670050761,
+    "random_expected_accuracy": 0.7372259012084825,
+    "avg_cost_usd": 0.0021587635574725535,
+    "random_expected_avg_cost_usd": 0.002103945222772232
+  },
+  {
+    "method": "query_hgb_cal_a",
+    "large_calls": 183,
+    "accuracy": 0.7309644670050761,
+    "random_expected_accuracy": 0.7357314025097272,
+    "avg_cost_usd": 0.002067733198689944,
+    "random_expected_avg_cost_usd": 0.0020870526553220547
+  },
+  {
+    "method": "query_hgb_cal_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "query_gain_ridge_b",
+    "large_calls": 187,
+    "accuracy": 0.7360406091370558,
+    "random_expected_accuracy": 0.738720399907238,
+    "avg_cost_usd": 0.002016063492009506,
+    "random_expected_avg_cost_usd": 0.002120837790222409
+  },
+  {
+    "method": "query_gain_hgb_b",
+    "large_calls": 178,
+    "accuracy": 0.7258883248730964,
+    "random_expected_accuracy": 0.7319951557628386,
+    "avg_cost_usd": 0.002077884670074403,
+    "random_expected_avg_cost_usd": 0.0020448212366966116
+  },
+  {
+    "method": "query_joint_hgb_b",
+    "large_calls": 192,
+    "accuracy": 0.7411167512690355,
+    "random_expected_accuracy": 0.7424566466541266,
+    "avg_cost_usd": 0.0021525945686705576,
+    "random_expected_avg_cost_usd": 0.0021630692088478523
+  },
+  {
+    "method": "tool_lr_raw_a",
+    "large_calls": 183,
+    "accuracy": 0.7309644670050761,
+    "random_expected_accuracy": 0.7357314025097272,
+    "avg_cost_usd": 0.0021412119976385218,
+    "random_expected_avg_cost_usd": 0.0020870526553220547
+  },
+  {
+    "method": "tool_lr_raw_b",
+    "large_calls": 188,
+    "accuracy": 0.7360406091370558,
+    "random_expected_accuracy": 0.7394676492566157,
+    "avg_cost_usd": 0.0021271734201105297,
+    "random_expected_avg_cost_usd": 0.002129284073947498
+  },
+  {
+    "method": "tool_lr_cal_a",
+    "large_calls": 189,
+    "accuracy": 0.7360406091370558,
+    "random_expected_accuracy": 0.7402148986059934,
+    "avg_cost_usd": 0.002138133668009815,
+    "random_expected_avg_cost_usd": 0.0021377303576725864
+  },
+  {
+    "method": "tool_lr_cal_b",
+    "large_calls": 196,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7454456440516375,
+    "avg_cost_usd": 0.002193676608371224,
+    "random_expected_avg_cost_usd": 0.0021968543437482064
+  },
+  {
+    "method": "tool_hgb_raw_a",
+    "large_calls": 186,
+    "accuracy": 0.7411167512690355,
+    "random_expected_accuracy": 0.7379731505578605,
+    "avg_cost_usd": 0.0021505007713124567,
+    "random_expected_avg_cost_usd": 0.0021123915064973206
+  },
+  {
+    "method": "tool_hgb_raw_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "tool_hgb_cal_a",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "tool_hgb_cal_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "tool_gain_ridge_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "tool_gain_hgb_b",
+    "large_calls": 190,
+    "accuracy": 0.7309644670050761,
+    "random_expected_accuracy": 0.7409621479553712,
+    "avg_cost_usd": 0.0021497519730095736,
+    "random_expected_avg_cost_usd": 0.0021461766413976746
+  },
+  {
+    "method": "tool_joint_hgb_b",
+    "large_calls": 192,
+    "accuracy": 0.7411167512690355,
+    "random_expected_accuracy": 0.7424566466541266,
+    "avg_cost_usd": 0.0021372331657276344,
+    "random_expected_avg_cost_usd": 0.0021630692088478523
+  },
+  {
+    "method": "extended_lr_raw_a",
+    "large_calls": 169,
+    "accuracy": 0.7258883248730964,
+    "random_expected_accuracy": 0.7252699116184391,
+    "avg_cost_usd": 0.0020351815344602283,
+    "random_expected_avg_cost_usd": 0.0019688046831708144
+  },
+  {
+    "method": "extended_lr_raw_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "extended_lr_cal_a",
+    "large_calls": 188,
+    "accuracy": 0.7411167512690355,
+    "random_expected_accuracy": 0.7394676492566157,
+    "avg_cost_usd": 0.0021317070452287713,
+    "random_expected_avg_cost_usd": 0.002129284073947498
+  },
+  {
+    "method": "extended_lr_cal_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "extended_hgb_raw_a",
+    "large_calls": 174,
+    "accuracy": 0.7360406091370558,
+    "random_expected_accuracy": 0.7290061583653277,
+    "avg_cost_usd": 0.002064340749873734,
+    "random_expected_avg_cost_usd": 0.002011036101796257
+  },
+  {
+    "method": "extended_hgb_raw_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "extended_hgb_cal_a",
+    "large_calls": 99,
+    "accuracy": 0.6751269035532995,
+    "random_expected_accuracy": 0.6729624571619985,
+    "avg_cost_usd": 0.0014494216104655579,
+    "random_expected_avg_cost_usd": 0.0013775648224146114
+  },
+  {
+    "method": "extended_hgb_cal_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "extended_gain_ridge_b",
+    "large_calls": 194,
+    "accuracy": 0.7411167512690355,
+    "random_expected_accuracy": 0.743951145352882,
+    "avg_cost_usd": 0.0021879064184960146,
+    "random_expected_avg_cost_usd": 0.002179961776298029
+  },
+  {
+    "method": "extended_gain_hgb_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "extended_joint_hgb_b",
+    "large_calls": 197,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7461928934010152,
+    "avg_cost_usd": 0.0022053006274732954,
+    "random_expected_avg_cost_usd": 0.0022053006274732954
+  },
+  {
+    "method": "original_query_a",
+    "large_calls": 196,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7454456440516375,
+    "avg_cost_usd": 0.00223151040503427,
+    "random_expected_avg_cost_usd": 0.0021968543437482064
+  },
+  {
+    "method": "original_query_b",
+    "large_calls": 180,
+    "accuracy": 0.7309644670050761,
+    "random_expected_accuracy": 0.7334896544615939,
+    "avg_cost_usd": 0.001932915578254516,
+    "random_expected_avg_cost_usd": 0.002061713804146789
+  },
+  {
+    "method": "original_tool_a",
+    "large_calls": 185,
+    "accuracy": 0.7360406091370558,
+    "random_expected_accuracy": 0.7372259012084825,
+    "avg_cost_usd": 0.0021487215966950607,
+    "random_expected_avg_cost_usd": 0.002103945222772232
+  },
+  {
+    "method": "original_tool_b",
+    "large_calls": 144,
+    "accuracy": 0.7106598984771574,
+    "random_expected_accuracy": 0.706588677883996,
+    "avg_cost_usd": 0.0017313909357099008,
+    "random_expected_avg_cost_usd": 0.0017576475900435986
+  },
+  {
+    "method": "original_extended_a",
+    "large_calls": 193,
+    "accuracy": 0.7461928934010152,
+    "random_expected_accuracy": 0.7432038960035043,
+    "avg_cost_usd": 0.002182363688223805,
+    "random_expected_avg_cost_usd": 0.002171515492572941
+  },
+  {
+    "method": "original_extended_b",
+    "large_calls": 177,
+    "accuracy": 0.7309644670050761,
+    "random_expected_accuracy": 0.7312479064134608,
+    "avg_cost_usd": 0.0020384551408308763,
+    "random_expected_avg_cost_usd": 0.002036374952971523
+  }
+]

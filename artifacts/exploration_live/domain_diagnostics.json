@@ -1,0 +1,14 @@
+[
+  {
+    "scope": "old",
+    "n": 1000,
+    "small_accuracy": 0.875,
+    "large_accuracy": 0.937
+  },
+  {
+    "scope": "live",
+    "n": 982,
+    "small_accuracy": 0.6323828920570265,
+    "large_accuracy": 0.7596741344195519
+  }
+]

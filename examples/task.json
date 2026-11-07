@@ -1,0 +1,5 @@
+{
+  "id": "new_task",
+  "messages": [{"role": "user", "content": "Find the weather in Pittsburgh in Celsius."}],
+  "tools": [{"name": "weather.get", "description": "Get current weather for a city.", "parameters": {"type": "dict", "properties": {"city": {"type": "string"}, "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}}, "required": ["city", "unit"]}}]
+}

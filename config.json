@@ -1,0 +1,36 @@
+{
+  "provider": {
+    "name": "modal",
+    "app_name": "tool-router-v2",
+    "class_name": "Model"
+  },
+  "small": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  "large": {
+    "model": "Qwen/Qwen2.5-32B-Instruct",
+    "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+  },
+  "billing": {
+    "basis": "active_compute_estimate",
+    "gpu_per_second": 0.000694,
+    "cpu_cores": 4,
+    "cpu_per_core_second": 1.31e-05,
+    "memory_gib": 96,
+    "memory_per_gib_second": 2.22e-06,
+    "request_timeout_seconds": 180,
+    "rates_checked": "2026-11-06",
+    "source": "https://modal.com/pricing"
+  },
+  "request_options": {
+    "token_parameter": "max_tokens",
+    "tool_name_style": "native",
+    "temperature": 0,
+    "parallel_tool_calls": true
+  },
+  "max_completion_tokens": 2048,
+  "seed": 42,
+  "accuracy_tolerance": 0.01,
+  "feature_version": "extended_v2"
+}

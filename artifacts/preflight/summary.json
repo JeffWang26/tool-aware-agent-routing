@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "recorded_cost_usd": 0.00740398697251106,
+  "checks": [
+    {
+      "case": "single",
+      "role": "small",
+      "passed": true,
+      "reason": "passed",
+      "actual_call_count": 1,
+      "expected_call_count": 1,
+      "output_limit_reached": false,
+      "finish_reason": "tool_calls"
+    },
+    {
+      "case": "parallel_same",
+      "role": "small",
+      "passed": true,
+      "reason": "passed",
+      "actual_call_count": 2,
+      "expected_call_count": 2,
+      "output_limit_reached": false,
+      "finish_reason": "tool_calls"
+    },
+    {
+      "case": "parallel_multiple",
+      "role": "small",
+      "passed": true,
+      "reason": "passed",
+      "actual_call_count": 2,
+      "expected_call_count": 2,
+      "output_limit_reached": false,
+      "finish_reason": "tool_calls"
+    },
+    {
+      "case": "single",
+      "role": "large",
+      "passed": true,
+      "reason": "passed",
+      "actual_call_count": 1,
+      "expected_call_count": 1,
+      "output_limit_reached": false,
+      "finish_reason": "tool_calls"
+    },
+    {
+      "case": "parallel_same",
+      "role": "large",
+      "passed": true,
+      "reason": "passed",
+      "actual_call_count": 2,
+      "expected_call_count": 2,
+      "output_limit_reached": false,
+      "finish_reason": "tool_calls"
+    },
+    {
+      "case": "parallel_multiple",
+      "role": "large",
+      "passed": true,
+      "reason": "passed",
+      "actual_call_count": 2,
+      "expected_call_count": 2,
+      "output_limit_reached": false,
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "note": "Capability smoke test only, not a benchmark score. Cached paid responses are not repeated."
+}
