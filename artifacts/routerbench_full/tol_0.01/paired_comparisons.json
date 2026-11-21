@@ -1,0 +1,324 @@
+[
+  {
+    "method": "knn_query_b",
+    "baseline": "always_large",
+    "accuracy_difference": -0.005076142131979695,
+    "accuracy_ci95": [
+      -0.024100036509675064,
+      0.011834319526627219
+    ],
+    "usd_per_1000_difference": -0.09570565748179982,
+    "cost_ci95_usd_per_1000": [
+      -0.1995681318174042,
+      -0.01699210987492631
+    ]
+  },
+  {
+    "method": "knn_query_b",
+    "baseline": "zero_router",
+    "accuracy_difference": 0.006180949537175283,
+    "accuracy_ci95": [
+      -0.008792694497153683,
+      0.020516993170810162
+    ],
+    "usd_per_1000_difference": 0.03153512263556457,
+    "cost_ci95_usd_per_1000": [
+      -0.06836546477660368,
+      0.11024481561127539
+    ]
+  },
+  {
+    "method": "knn_query_b",
+    "baseline": "query_b",
+    "accuracy_difference": 0.01015228426395939,
+    "accuracy_ci95": [
+      -0.023170984736405296,
+      0.05023046437494614
+    ],
+    "usd_per_1000_difference": 0.1766793917369792,
+    "cost_ci95_usd_per_1000": [
+      -0.004911663040466286,
+      0.3895739557600756
+    ]
+  },
+  {
+    "method": "knn_query_b",
+    "baseline": "tool_b",
+    "accuracy_difference": 0.030456852791878174,
+    "accuracy_ci95": [
+      -0.005557116104868914,
+      0.07143711551606284
+    ],
+    "usd_per_1000_difference": 0.3782040342815947,
+    "cost_ci95_usd_per_1000": [
+      0.130054772777942,
+      0.7370097584698893
+    ]
+  },
+  {
+    "method": "knn_query_b",
+    "baseline": "extended_a",
+    "accuracy_difference": -0.005076142131979695,
+    "accuracy_ci95": [
+      -0.024100036509675064,
+      0.011834319526627219
+    ],
+    "usd_per_1000_difference": -0.0727687182323098,
+    "cost_ci95_usd_per_1000": [
+      -0.18475943082602903,
+      0.007810987131656043
+    ]
+  },
+  {
+    "method": "mlp_query_b",
+    "baseline": "always_large",
+    "accuracy_difference": -0.07614213197969544,
+    "accuracy_ci95": [
+      -0.1310480943738657,
+      -0.029190293780539337
+    ],
+    "usd_per_1000_difference": -0.5935278582299249,
+    "cost_ci95_usd_per_1000": [
+      -0.8241098692395666,
+      -0.4140627230297463
+    ]
+  },
+  {
+    "method": "mlp_query_b",
+    "baseline": "zero_router",
+    "accuracy_difference": -0.06488504031054046,
+    "accuracy_ci95": [
+      -0.11573246069916435,
+      -0.021972709887414
+    ],
+    "usd_per_1000_difference": -0.46628707811256054,
+    "cost_ci95_usd_per_1000": [
+      -0.6886058108777802,
+      -0.2894654225702936
+    ]
+  },
+  {
+    "method": "mlp_query_b",
+    "baseline": "query_b",
+    "accuracy_difference": -0.06091370558375635,
+    "accuracy_ci95": [
+      -0.11579796264855688,
+      -0.013821728426235734
+    ],
+    "usd_per_1000_difference": -0.3211428090111459,
+    "cost_ci95_usd_per_1000": [
+      -0.5088908943126482,
+      -0.11533841911529596
+    ]
+  },
+  {
+    "method": "mlp_query_b",
+    "baseline": "tool_b",
+    "accuracy_difference": -0.04060913705583756,
+    "accuracy_ci95": [
+      -0.09558876367793566,
+      0.0049031741409435
+    ],
+    "usd_per_1000_difference": -0.11961816646653041,
+    "cost_ci95_usd_per_1000": [
+      -0.37324111299447466,
+      0.21749199291172175
+    ]
+  },
+  {
+    "method": "mlp_query_b",
+    "baseline": "extended_a",
+    "accuracy_difference": -0.07614213197969544,
+    "accuracy_ci95": [
+      -0.1310480943738657,
+      -0.029190293780539337
+    ],
+    "usd_per_1000_difference": -0.5705909189804349,
+    "cost_ci95_usd_per_1000": [
+      -0.805842862413674,
+      -0.39100096353906966
+    ]
+  },
+  {
+    "method": "schema_cascade",
+    "baseline": "always_large",
+    "accuracy_difference": -0.08121827411167512,
+    "accuracy_ci95": [
+      -0.16843938203718253,
+      -0.009253003003003036
+    ],
+    "usd_per_1000_difference": -1.202915499570196,
+    "cost_ci95_usd_per_1000": [
+      -1.5443802150233275,
+      -0.9218873526971285
+    ]
+  },
+  {
+    "method": "schema_cascade",
+    "baseline": "zero_router",
+    "accuracy_difference": -0.06996118244252014,
+    "accuracy_ci95": [
+      -0.14794368261391344,
+      -0.0034254720406681426
+    ],
+    "usd_per_1000_difference": -1.0756747194528318,
+    "cost_ci95_usd_per_1000": [
+      -1.4050495969046624,
+      -0.793431896429064
+    ]
+  },
+  {
+    "method": "schema_cascade",
+    "baseline": "query_b",
+    "accuracy_difference": -0.06598984771573604,
+    "accuracy_ci95": [
+      -0.14516862170087977,
+      0.005130890052356008
+    ],
+    "usd_per_1000_difference": -0.9305304503514172,
+    "cost_ci95_usd_per_1000": [
+      -1.2949467673919122,
+      -0.5381475021450983
+    ]
+  },
+  {
+    "method": "schema_cascade",
+    "baseline": "tool_b",
+    "accuracy_difference": -0.04568527918781726,
+    "accuracy_ci95": [
+      -0.12887816074267838,
+      0.02348054428264499
+    ],
+    "usd_per_1000_difference": -0.7290058078068018,
+    "cost_ci95_usd_per_1000": [
+      -1.1026241784865236,
+      -0.34527041509345535
+    ]
+  },
+  {
+    "method": "schema_cascade",
+    "baseline": "extended_a",
+    "accuracy_difference": -0.08121827411167512,
+    "accuracy_ci95": [
+      -0.16843938203718253,
+      -0.009253003003003036
+    ],
+    "usd_per_1000_difference": -1.1799785603207062,
+    "cost_ci95_usd_per_1000": [
+      -1.5108670274439058,
+      -0.9035289549347064
+    ]
+  },
+  {
+    "method": "tool_b",
+    "baseline": "always_large",
+    "accuracy_difference": -0.03553299492385787,
+    "accuracy_ci95": [
+      -0.07558375235700816,
+      -0.004925504684632477
+    ],
+    "usd_per_1000_difference": -0.47390969176339454,
+    "cost_ci95_usd_per_1000": [
+      -0.8127077162248881,
+      -0.24893758292817325
+    ]
+  },
+  {
+    "method": "tool_b",
+    "baseline": "zero_router",
+    "accuracy_difference": -0.024275903254702885,
+    "accuracy_ci95": [
+      -0.060563417339856596,
+      0.004803389521712272
+    ],
+    "usd_per_1000_difference": -0.34666891164603014,
+    "cost_ci95_usd_per_1000": [
+      -0.6710467398288786,
+      -0.1288503226244671
+    ]
+  },
+  {
+    "method": "tool_b",
+    "baseline": "query_b",
+    "accuracy_difference": -0.02030456852791878,
+    "accuracy_ci95": [
+      -0.05608315360651809,
+      0.018518518518518517
+    ],
+    "usd_per_1000_difference": -0.20152464254461547,
+    "cost_ci95_usd_per_1000": [
+      -0.5129821843276037,
+      0.04987447533703692
+    ]
+  },
+  {
+    "method": "tool_b",
+    "baseline": "extended_a",
+    "accuracy_difference": -0.03553299492385787,
+    "accuracy_ci95": [
+      -0.07558375235700816,
+      -0.004925504684632477
+    ],
+    "usd_per_1000_difference": -0.45097275251390456,
+    "cost_ci95_usd_per_1000": [
+      -0.7927550829801413,
+      -0.21921501355083883
+    ]
+  },
+  {
+    "method": "extended_a",
+    "baseline": "always_large",
+    "accuracy_difference": 0.0,
+    "accuracy_ci95": [
+      0.0,
+      0.0
+    ],
+    "usd_per_1000_difference": -0.02293693924949001,
+    "cost_ci95_usd_per_1000": [
+      -0.05655090891317615,
+      0.0
+    ]
+  },
+  {
+    "method": "extended_a",
+    "baseline": "zero_router",
+    "accuracy_difference": 0.011257091669154982,
+    "accuracy_ci95": [
+      0.0041456844867546515,
+      0.019343144744528838
+    ],
+    "usd_per_1000_difference": 0.10430384086787438,
+    "cost_ci95_usd_per_1000": [
+      0.06594070462633357,
+      0.14165591345468875
+    ]
+  },
+  {
+    "method": "extended_a",
+    "baseline": "query_b",
+    "accuracy_difference": 0.015228426395939087,
+    "accuracy_ci95": [
+      -0.010050251256281407,
+      0.05343852235550707
+    ],
+    "usd_per_1000_difference": 0.249448109969289,
+    "cost_ci95_usd_per_1000": [
+      0.08586058291613911,
+      0.47891977977968864
+    ]
+  },
+  {
+    "method": "extended_a",
+    "baseline": "tool_b",
+    "accuracy_difference": 0.03553299492385787,
+    "accuracy_ci95": [
+      0.004925504684632474,
+      0.07558375235700815
+    ],
+    "usd_per_1000_difference": 0.45097275251390456,
+    "cost_ci95_usd_per_1000": [
+      0.2192150135508387,
+      0.7927550829801412
+    ]
+  }
+]

@@ -103,8 +103,16 @@ def fit_bundle(x, successes, costs, cols, tr):
 def predictions(bundle, x):
     xx = x[:, bundle["cols"]]
     p = np.column_stack([probability(m, xx) for m in bundle["success"]])
-    c = np.column_stack([np.exp(np.clip(m.predict(xx), -30, 10)) for m in bundle["cost"]])
-    return p, c
+    return p, predict_costs(bundle["cost"], xx)
+
+
+def predict_costs(models, x):
+    return np.column_stack([np.exp(np.clip(m.predict(x), -30, 10)) for m in models])
+
+
+def cost_weight_grid(training_costs):
+    scale = max(float(np.mean(np.abs(training_costs[:, 1] - training_costs[:, 0]))), 1e-9)
+    return np.r_[0., np.geomspace(.001, 1000, 61) / scale]
 
 
 def decisions(p, c, strategy, parameter):
@@ -147,7 +155,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def run_experiment(rows, config, out):
+def run_experiment(rows, config, out, *, include_knn=False):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     tasks = [r["task"] for r in rows]
@@ -166,9 +174,8 @@ def run_experiment(rows, config, out):
                 "small_cost": float(costs[i, 0]), "large_cost": float(costs[i, 1])} for i, t in enumerate(tasks)])
     target = float(y[va, 1].mean() - config["accuracy_tolerance"])
     # USD^-1. Grid scale uses training costs only, with a predeclared shape.
-    scale = max(float(np.mean(np.abs(costs[tr, 1] - costs[tr, 0]))), 1e-9)
     grids = {"a": np.r_[-.01, np.linspace(0, 1, 51), 1.01],
-             "b": np.r_[0., np.geomspace(.001, 1000, 61) / scale]}
+             "b": cost_weight_grid(costs[tr])}
     feature_sets = {"query": [0], "tool": list(range(5))}
     if config.get("feature_version") == "extended_v2":
         feature_sets["extended"] = list(range(len(feature_names)))
@@ -204,6 +211,37 @@ def run_experiment(rows, config, out):
                             "validation_metrics": selected}
             models[name] = {"bundle": bundle, "strategy": strategy, "parameter": parameter,
                             "config": config, "feature_names": feature_names, "synthetic": bool(tasks[0].get("synthetic"))}
+    if include_knn:
+        from .knn import NEIGHBOR_COUNTS, NGRAM_RANGE, QueryKNN
+
+        name = "knn_query_b"
+        knn = QueryKNN([query(tasks[i]) for i in tr], y[tr])
+        cost_models = models["query_b"]["bundle"]["cost"]
+        val_cost = predict_costs(cost_models, x[va, :1])
+        val_success = knn.predict([query(tasks[i]) for i in va], NEIGHBOR_COUNTS)
+        candidates = []
+        for k, probabilities in val_success.items():
+            for parameter in grids["b"]:
+                choice = decisions(probabilities, val_cost, "b", parameter)
+                candidates.append({"method": name, "parameter": float(parameter),
+                                   **metrics(choice, y[va], costs[va]), "k": k})
+        selected, feasible = select_candidate(candidates, target)
+        k, parameter = selected["k"], selected["parameter"]
+        test_success = knn.predict([query(tasks[i]) for i in te], [k])[k]
+        test_cost = predict_costs(cost_models, x[te, :1])
+        test_choices[name] = decisions(test_success, test_cost, "b", parameter)
+        chosen[name] = {"k": k, "parameter": parameter, "validation_target_met": feasible,
+                        "validation_metrics": selected}
+        models[name] = {"knn": knn, "k": k, "bundle": {"cols": [0], "cost": cost_models},
+                        "strategy": "b", "parameter": parameter, "config": config,
+                        "feature_names": feature_names, "synthetic": bool(tasks[0].get("synthetic"))}
+        for row in val_curve + test_curve:
+            row["k"] = ""
+        val_curve.extend(candidates)
+        for weight in grids["b"]:
+            choice = decisions(test_success, test_cost, "b", weight)
+            test_curve.append({"method": name, "parameter": float(weight),
+                               **metrics(choice, y[te], costs[te]), "k": k})
     # Offline upper bound: knows both correctness labels; never a deployable router.
     test_choices["oracle_upper_bound"] = ((y[te, 1] > y[te, 0]) |
                       ((y[te, 1] == y[te, 0]) & (costs[te, 1] < costs[te, 0])))
@@ -231,12 +269,19 @@ def run_experiment(rows, config, out):
                 "paired_outcomes": {f"small_{a}_large_{b}": int(((y[:, 0] == a) & (y[:, 1] == b)).sum())
                                     for a in (0, 1) for b in (0, 1)},
                 "versions": {"python": platform.python_version(), "numpy": np.__version__, "sklearn": sklearn.__version__}}
+    if include_knn:
+        metadata["knn"] = {"method": "knn_query_b", "exploratory": True,
+                           "neighbor_counts": NEIGHBOR_COUNTS, "character_ngram_range": NGRAM_RANGE,
+                           "similarity": "cosine", "cost_model": "query_b"}
     write_json(out / "metadata.json", metadata)
     write_json(out / "metrics.json", results)
     comparisons = []
     comparisons_to_run = [("tool_a", "query_a"), ("tool_b", "query_b"), ("tool_b", "tool_a")]
     if "extended_a" in test_choices:
         comparisons_to_run += [("extended_a", "tool_a"), ("extended_b", "tool_b"), ("extended_b", "extended_a")]
+    if include_knn:
+        baselines = ("always_large", "query_b", "tool_b", "extended_a")
+        comparisons_to_run.extend(("knn_query_b", baseline) for baseline in baselines if baseline in test_choices)
     for candidate, baseline in comparisons_to_run:
         a, b = test_choices[candidate].astype(int), test_choices[baseline].astype(int)
         delta = np.column_stack((y[te, a] - y[te, b], costs[te, a] - costs[te, b]))
@@ -287,7 +332,7 @@ def plot_results(results, curves, out, synthetic):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
-    for name in ("query_a", "query_b", "tool_a", "tool_b", "extended_a", "extended_b"):
+    for name in ("query_a", "query_b", "tool_a", "tool_b", "extended_a", "extended_b", "knn_query_b"):
         rr = [r for r in curves if r["method"] == name]
         if not rr:
             continue
@@ -331,6 +376,14 @@ def write_report(results, meta, out):
               "Overall correctness combinations: `" + json.dumps(meta["paired_outcomes"]) + "`. B has little routing signal when large-only successes are rare.", "",
               "Per-category and macro accuracy are in metrics.json; paired RQ1/RQ2 differences and intervals are in paired_comparisons.json.", "",
               "Splits, configuration, versions, and selected thresholds are in metadata.json and splits.json. Changing the training seed does not alter frozen splits. Register any further split-sensitivity study separately. Load routers.joblib only from trusted sources.", ""]
+    if "knn" in meta:
+        selected = meta["selected"]["knn_query_b"]
+        lines += ["## Exploratory kNN comparison", "",
+                  "The test set was previously inspected. The kNN router uses character 2–4 gram TF-IDF and cosine similarity, fitted on training requests. It averages each model's correctness over up to k positive-similarity neighbors and uses training means if none match. It shares the query_b cost predictors and the B decision rule.", "",
+                  f"Validation selected k={selected['k']} and lambda={selected['parameter']:.6g} per USD. "
+                  f"Validation accuracy: {selected['validation_metrics']['accuracy']:.2%}. "
+                  f"Validation target met: {'yes' if selected['validation_target_met'] else 'no'}.", "",
+                  "The test curve varies lambda at the validation-selected k. Paired differences against Always Large, Query-only B, Tool-aware B, and Extended A are saved in paired_comparisons.json.", ""]
     (out / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -342,7 +395,13 @@ def route(model_path, task, method="tool_b", allow_synthetic=False):
     if model["config"].get("feature_version") == "extended_v2":
         from .features_v2 import extended_features
         feature_fn = extended_features
-    p, c = predictions(model["bundle"], np.array([feature_fn(task)], dtype=float))
+    x = np.array([feature_fn(task)], dtype=float)
+    if "knn" in model:
+        k = model["k"]
+        p = model["knn"].predict([query(task)], [k])[k]
+        c = predict_costs(model["bundle"]["cost"], x[:, model["bundle"]["cols"]])
+    else:
+        p, c = predictions(model["bundle"], x)
     large = bool(decisions(p, c, model["strategy"], model["parameter"])[0])
     role = "large" if large else "small"
     return {"role": role, "model": model["config"][role]["model"], "method": method,

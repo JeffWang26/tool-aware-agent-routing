@@ -26,6 +26,11 @@ def main():
     sub.add_parser('pilot', help='Grade the fixed 200 training pairs only')
     sub.add_parser('plan', help='Show remaining requests and active-compute reservation')
     sub.add_parser('experiment', help='Run the pre-registered four accuracy tolerances offline')
+    p = sub.add_parser('compare-knn', help='Compare kNN with the primary routers offline')
+    p.add_argument('--out', default='artifacts/knn_comparison')
+    p = sub.add_parser('compare-routerbench', help='Compare kNN, MLP, Zero Router and a schema cascade offline')
+    p.add_argument('--out', help='Output directory for the comparison')
+    p.add_argument('--all-tolerances', action='store_true', help='Run every registered accuracy tolerance')
     p = sub.add_parser('explore', help='Offline exploratory routers; no paid API calls'); p.add_argument('--out', default='artifacts/exploration_live'); p.add_argument('--bootstrap', type=int, default=10000); p.add_argument('--calibration-scope', choices=['mixed','live'], default='live')
     p = sub.add_parser('costs'); p.add_argument('--ledger-dir', default='artifacts/ledger'); p.add_argument('--invoice-usd', type=float)
     p = sub.add_parser('route'); p.add_argument('--task', default='examples/task.json'); p.add_argument('--method', default='extended_b')
@@ -60,7 +65,7 @@ def main():
                 raise ValueError('Registration changed; use a new study directory')
             write_json('preregistration.json', result)
         else:
-            registered(config)
+            registration = registered(config)
             if args.command == 'preflight':
                 from .checks import preflight
                 result = preflight(config, 'artifacts/preflight', args.budget_usd)
@@ -116,19 +121,35 @@ def main():
                 from .billing import summarize
                 result = summarize(args.ledger_dir, config, args.invoice_usd)
                 write_json('artifacts/cost_summary.json', result)
-            elif args.command == 'experiment':
+            elif args.command in ('experiment', 'compare-knn', 'compare-routerbench'):
                 from .collect import paired_rows
                 from .experiment import run_experiment
                 meta = json.loads(Path('artifacts/run/collection.json').read_text())
                 if meta['config'] != config:
                     raise ValueError('Collected model/config mismatch')
                 rows = paired_rows('data/tasks.jsonl','artifacts/run/observations.jsonl')
-                result = {}
-                for tolerance in [0, .005, .01, .02]:
-                    cfg = dict(config, accuracy_tolerance=tolerance)
-                    name = f'tol_{tolerance:g}'
-                    result[name] = run_experiment(rows,cfg,Path('artifacts/results')/name)
-                write_json('artifacts/results/study.json', {'primary':'tol_0.01','billing_basis':config['billing']['basis'],'runs':result})
+                if args.command != 'experiment':
+                    default_out = ('artifacts/routerbench_full' if getattr(args, 'all_tolerances', False)
+                                   else 'artifacts/routerbench_comparison')
+                    out = Path(args.out or default_out).resolve()
+                    if out.is_relative_to(Path('artifacts/results').resolve()):
+                        raise ValueError('Choose a separate output directory for exploratory comparison')
+                    comparison_config = dict(config, accuracy_tolerance=.01)
+                    if args.command == 'compare-knn':
+                        result = run_experiment(rows, comparison_config, out, include_knn=True)
+                    else:
+                        from .routerbench import run_comparison, run_study
+                        if args.all_tolerances:
+                            result = run_study(rows, config, out, registration['sensitivity_tolerances'])
+                        else:
+                            result = run_comparison(rows, comparison_config, out)
+                else:
+                    result = {}
+                    for tolerance in [0, .005, .01, .02]:
+                        cfg = dict(config, accuracy_tolerance=tolerance)
+                        name = f'tol_{tolerance:g}'
+                        result[name] = run_experiment(rows,cfg,Path('artifacts/results')/name)
+                    write_json('artifacts/results/study.json', {'primary':'tol_0.01','billing_basis':config['billing']['basis'],'runs':result})
             else:
                 from .experiment import route
                 task = json.loads(Path(args.task).read_text())

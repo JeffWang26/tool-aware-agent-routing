@@ -1,6 +1,6 @@
 # ACL Report Package
 
-The English report uses the official ACL style. Main text: 8 pages, including limitations, ethics, and contributions. References and appendix are separate. The package includes LaTeX source, BibTeX, vector figures, the supplemental analysis script, official style files, and dependency provenance.
+The English report uses the official ACL style. Main text: 9 pages, including limitations, ethics, and contributions. References and appendix are separate. The package includes LaTeX source, BibTeX, vector figures, the supplemental analysis script, official style files, and dependency provenance.
 
 ## Draft status
 
@@ -31,6 +31,8 @@ This command only reads recorded responses and results. It does not call Modal o
 ## Evidence and wording
 
 The report distinguishes relative cost reduction from percentage points of savings, observed equal test accuracy from statistical noninferiority, and active compute estimates from total deployment expense. It does not claim robust superiority where the paired intervals or simultaneous checks do not support it.
+
+Section 5.2 adds a post-hoc comparison of Extended A with text kNN, MLP, Zero Router, and a schema cascade. The comparison retains the original one-point validation-selected operating points and separately asks which displayed policy costs least while matching Always Large's observed test accuracy. Extended A meets this empirical constraint with 1.04% savings. Appendix B records baseline details, the MLP convergence limit, environment differences, and AIQ results. The underlying comparison files are in `artifacts/routerbench_full/tol_0.01/`.
 
 ## Submission checks
 

@@ -1,0 +1,31 @@
+{
+  "exploratory": true,
+  "primary": "tol_0.01",
+  "runs": {
+    "tol_0": {
+      "accuracy_tolerance": 0,
+      "validation_target": 0.7,
+      "report": "tol_0/report.md",
+      "metadata": "tol_0/metadata.json"
+    },
+    "tol_0.005": {
+      "accuracy_tolerance": 0.005,
+      "validation_target": 0.695,
+      "report": "tol_0.005/report.md",
+      "metadata": "tol_0.005/metadata.json"
+    },
+    "tol_0.01": {
+      "accuracy_tolerance": 0.01,
+      "validation_target": 0.69,
+      "report": "tol_0.01/report.md",
+      "metadata": "tol_0.01/metadata.json"
+    },
+    "tol_0.02": {
+      "accuracy_tolerance": 0.02,
+      "validation_target": 0.6799999999999999,
+      "report": "tol_0.02/report.md",
+      "metadata": "tol_0.02/metadata.json"
+    }
+  },
+  "summary": "summary.csv"
+}

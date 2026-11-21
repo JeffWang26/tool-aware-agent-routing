@@ -42,6 +42,8 @@ RouteLLM \citep{ong2025routellm} learns strong/weak model routing from preferenc
 
 AutoMix \citep{aggarwal2024automix} uses approximate correctness of a smaller model's response, self-verification, and a POMDP-based router to decide escalation. This differs from our input-only setting, where no candidate answer is available to the router. Output-aware verification could be stronger, but its generation, verification, and retry costs must be charged. We intentionally isolate the cheaper pre-generation problem.
 
+RouterBench \citep{hu2024routerbench} compares nearest-neighbor and neural performance predictors with request-independent model mixtures and cascades. We adapt these ideas to the recorded BFCL pairs in an exploratory comparison (Section~\ref{sec:zero-loss}).
+
 \paragraph{Tool-use evaluation.}
 Toolformer \citep{schick2023toolformer} trains language models to choose and incorporate tool calls. We do not train the underlying LLMs; our learned component selects which frozen LLM generates a call. BFCL \citep{patil2025bfcl} provides diverse expert-curated and user-contributed tool-use tasks with scalable AST-based evaluation. We use a pinned Python single-turn subset, not the entire benchmark or its multi-turn agent setting. This produces reproducible labels while limiting claims about real execution and long-horizon agents.
 
@@ -158,6 +160,40 @@ Offline oracle &158&80.20&0.825&62.60&20.8\\
 
 Extended A preserves \emph{observed} large-model accuracy while saving 1.04\%, selecting the small model for four tasks solved by both models. This is empirical accuracy preservation on these tasks, not a guarantee for unseen groups. The sparse choices and near-Always-Large operating point limit practical gains. Query-only A also matches accuracy but is slightly more expensive: upgrade count alone does not determine realized cost when small responses occasionally run longer.
 
+\subsection{Post-hoc comparison at zero observed accuracy loss}
+\label{sec:zero-loss}
+We additionally compare the fixed policies in Table~\ref{tab:zero-loss} under a zero observed test-accuracy-loss criterion. This criterion was introduced after the test results were inspected. The primary one-point validation protocol remains the basis for selecting each operating point. For the displayed deployable policies $\mathcal{Z}$, define
+\begin{equation}
+\mathcal{F}_0=\{z\in\mathcal{Z}:\mathrm{Acc}_{\mathrm{test}}(z)\geq
+\mathrm{Acc}_{\mathrm{test}}(L)\},
+\end{equation}
+and report the largest saving $1-\mathrm{Cost}_{\mathrm{test}}(z)/\bar c_L$ among $z\in\mathcal{F}_0$. This retrospective comparison uses the previously selected routing thresholds.
+
+The added baselines use the same frozen splits and paired responses. Text kNN averages the two models' correctness over similar training requests. MLP regresses the two correctness labels from compressed text features. Both share Query-only B's cost predictors and decision rule. Zero Router uses one validation-selected probability of choosing large. The schema cascade first generates small, then upgrades when output checks fail, charging both model costs on upgraded tasks. Implementation details are in Appendix~\ref{app:baseline-comparison}.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrcc}
+\toprule
+Policy & Test accuracy (\%) & USD / 1,000 & Saving (\%) & Large rate (\%) & Valid. target & Zero test loss\\
+\midrule
+Always Small &59.90&0.541&75.45&0.00&---&No\\
+Always Large &74.62&2.205&0.00&100.00&Reference&Yes\\
+Tool-aware B &71.07&1.731&21.49&73.10&Met&No\\
+\textbf{Extended A} &\textbf{74.62}&\textbf{2.182}&\textbf{1.04}&97.97&Met&\textbf{Yes}\\
+Text kNN B &74.11&2.110&4.34&95.43&Unmet&No\\
+Text MLP B &67.01&1.612&26.91&64.47&Unmet&No\\
+Zero Router (expected) &73.49&2.078&5.77&92.35&Met&No\\
+Schema cascade &66.50&1.002&54.55&16.75&Unmet&No\\
+\bottomrule
+\end{tabular}
+\caption{Post-hoc comparison of validation-selected operating points at the primary one-point tolerance. The validation target is 69.00\%; policies with no feasible grid candidate use the original highest-validation-accuracy fallback. Zero test loss requires at least 74.62\% test accuracy. Costs estimate active inference. Extended A has the lowest cost among the displayed policies satisfying zero observed test loss.}
+\label{tab:zero-loss}
+\end{table*}
+
+Extended A answers 147/197 tasks correctly and is cheapest within $\mathcal{F}_0$, saving 1.04\%. Text kNN answers 146 tasks correctly and saves 4.34\%, but its 66.92\% validation accuracy misses the selection target. Its paired test accuracy difference from Extended A is $-0.51$ points (95\% CI $[-2.41,+1.18]$), with a cost difference of $-\$0.073$ per thousand (CI $[-\$0.185,+\$0.008]$). This ranking applies to the displayed policies and evaluated tasks; generalization requires new groups. The earlier calibration extensions have a separate selection protocol and are outside this comparison set.
+
 \subsection{Tool features and incremental-benefit routing}
 Tool-aware B costs 10.43\% less than Query-only B but answers four fewer tasks correctly, losing 2.03 points. Relative to Always Large, their savings are 21.49\% and 12.35\%: a 9.14-point difference in the savings statistic, which should not be confused with a 10.43\% relative cost reduction. Tool-aware B versus A saves 19.42\% relative cost while losing five correct answers, or 2.54 accuracy points.
 
@@ -225,6 +261,8 @@ The large connected component suggests that strict leakage prevention and usable
 \section{Conclusion \& Future Work}
 We implemented and evaluated input-only routing for two tool-calling LLMs under a shared serving stack. The study demonstrates a clear accuracy--cost tradeoff and some empirical accuracy-preserving savings, but the latter are small. Larger savings generally accompany accuracy loss. Tool features and incremental-benefit routing do not show robust accuracy-preserving superiority in this evaluation, even after nonlinear, calibration, and direct-gain extensions.
 
+In the post-hoc comparison with text kNN, MLP, Zero Router, and a schema cascade, Extended A has the lowest cost among the displayed policies matching Always Large's observed test accuracy. Its 1.04\% saving describes this restricted empirical comparison.
+
 The broader lesson is that a useful agent router needs transferable estimates of relative correctness, not merely a cheaper model or a larger feature set. Future work should preregister independent tool-family holdouts, add stronger semantic query baselines, constrain calibration appropriately, and evaluate output-aware verification with all generation and retry costs charged. Confirmatory claims require new uninspected test groups rather than more tuning on the current test set.
 
 \section*{Limitations}
@@ -244,7 +282,6 @@ This draft records contributions by role because verified member names and indiv
 
 \clearpage
 \bibliography{references}
-\bibliographystyle{acl_natbib}
 \clearpage
 \appendix
 \section{Reproducibility Details}
@@ -267,8 +304,41 @@ python -m tool_router explore \
   --calibration-scope live --bootstrap 10000
 python -m tool_router.exploration_analysis
 python report/supplement.py
+python -m tool_router compare-routerbench \
+  --all-tolerances \
+  --out artifacts/routerbench_full
 \end{lstlisting}
 The English-source extension must use a fresh output directory because historical plans retain source hashes from before localization. Exact historical source bytes are archived; readable English copies and the localization audit preserve provenance. Translation changed report text, not benchmark records, numerical results, or fitted models.
+
+\section{Added Baseline Comparison Details}
+\label{app:baseline-comparison}
+Our RouterBench adaptations use training-fitted character 2--4 gram TF-IDF. kNN averages correctness over positive-cosine neighbors, breaking ties in training order and falling back to training means. Validation selects $k=60$ from $\{5,15,30,60\}$ and $\lambda=5.1105$ from the original B grid. RouterBench's original predictors use sentence embeddings.
+
+MLP uses up to 64 SVD components, standardization, and one 64-unit hidden layer, with predictions clipped to $[0,1]$. Seed 42 training reaches the 200-iteration limit before convergence; selected $\lambda=20.3454$. Both predictors share Query-only B's costs. Validation accuracies are 66.92\% (kNN) and 68.46\% (MLP).
+
+Zero Router uses the validation-selected large probability $q=0.923529$; test metrics are expectations. Cascade candidates check parsing/truncation, tool-name/field structure, or additional types/enums. The selected type gate scores 63.85\% on validation. Checks read generated calls and provided schemas; escalation costs $c_S+c_L$ with correctness $y_L$.
+
+Comparators use archived decisions. Added fits use Python 3.11.3, NumPy 1.23.5, and scikit-learn 1.3.0; archived fits used Python 3.12.14 and scikit-learn 1.9.1. Paired intervals resample the 53 test groups 2,000 times. All additions are post-hoc. Parameters, decisions, and intervals are under \texttt{artifacts/routerbench\_full}.
+
+Zero observed \emph{test} loss is evaluated at primary validation-selected points. For broader context, envelopes include both single-model endpoints over \$0.541--\$2.205 per thousand. AIQ is 69.53\% (kNN), 68.93\% (Tool B), 68.54\% (MLP), 68.52\% (cascade), 68.04\% (Extended A), and 67.26\% (Zero Router). Extended A's ranking is specific to the zero-loss constraint.
+
+\section{Routing Outcome Decomposition}
+Let $R$ be large-only successes recovered by upgrading and $H$ small-only successes lost by upgrading. Since small solves 118 tasks, each policy has $118+R-H$ correct answers. Table~\ref{tab:decomposition} shows that cheaper routing misses some rescues and mostly fails to avoid harmful escalation. This explanation uses paired labels retrospectively; $R$ and $H$ are not observable at inference.
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Policy & $R$ (of 40) & $H$ (of 11) & Correct\\
+\midrule
+Query B & 36 & 10 & 144\\
+Tool A & 38 & 11 & 145\\
+Tool B & 33 & 11 & 140\\
+Extended A & 40 & 11 & 147\\
+\bottomrule
+\end{tabular}
+\caption{Retrospective decomposition of original routing outcomes. There are 107 both-correct and 39 both-wrong tasks, whose correctness cannot change by selecting between the models.}
+\label{tab:decomposition}
+\end{table}
 
 \section{Additional Random-Control Results}
 \begin{figure}[ht]
@@ -306,21 +376,4 @@ Tolerance (pp) & Tool B accuracy (\%) & Saving (\%)\\
 \label{tab:sensitivity}
 \end{table}
 
-\section{Routing Outcome Decomposition}
-Let $R$ be large-only successes recovered by upgrading and $H$ small-only successes lost by upgrading. Since small solves 118 tasks, each policy has $118+R-H$ correct answers. Table~\ref{tab:decomposition} shows that cheaper routing misses some rescues and mostly fails to avoid harmful escalation. This explanation uses paired labels retrospectively; $R$ and $H$ are not observable at inference.
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Policy & $R$ (of 40) & $H$ (of 11) & Correct\\
-\midrule
-Query B & 36 & 10 & 144\\
-Tool A & 38 & 11 & 145\\
-Tool B & 33 & 11 & 140\\
-Extended A & 40 & 11 & 147\\
-\bottomrule
-\end{tabular}
-\caption{Retrospective decomposition of original routing outcomes. There are 107 both-correct and 39 both-wrong tasks, whose correctness cannot change by selecting between the models.}
-\label{tab:decomposition}
-\end{table}
 \end{document}

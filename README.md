@@ -102,6 +102,35 @@ Query-only uses request length. Tool-aware adds tool count, total top-level para
 
 A upgrades when predicted small-model success is below a threshold. B upgrades when predicted accuracy gain exceeds a weighted predicted cost increase. Baselines include Always Small/Large, rules, random upgrades, and schema-feature ablations.
 
+Run the exploratory RouterBench-style kNN comparison on the saved responses:
+
+```bash
+python -m tool_router compare-knn --out artifacts/knn_comparison
+```
+
+`knn_query_b` averages paired correctness over similar training requests using character TF-IDF and cosine similarity. It shares Query-only B's cost predictors and B rule. Validation selects the neighbor count and cost weight at the one-point tolerance. See `report.md`, `metadata.json`, and `paired_comparisons.json` in the comparison directory for the held-out results and paired intervals.
+
+### RouterBench-style comparison
+
+```bash
+python -m tool_router compare-routerbench --out artifacts/routerbench_comparison
+```
+
+Run the full sensitivity study at 0, 0.5, 1, and 2 percentage points of allowed validation accuracy loss:
+
+```bash
+python -m tool_router compare-routerbench --all-tolerances --out artifacts/routerbench_full
+```
+
+The full run writes a combined `summary.csv` and an index in `report.md`, with a separate report and paired intervals under each `tol_*` directory. Each comparison reads the matching archived original-study results in `artifacts/results/`.
+
+1. Reuse the frozen BFCL splits and cached 3B/32B outputs. Fit the text kNN and MLP on training requests only. They use the same character TF-IDF representation, length-based cost predictors, and B decision rule. The MLP takes up to 64 SVD components as input.
+2. Compare against the original routers, Always Small/Large, and the offline Oracle. Add Zero Router, which assigns the same probability of using 32B to every request, and a two-stage cascade that escalates from 3B when its output fails a parser or schema check. Cascade escalation pays for both models. Its checks use the provided schemas and generated calls.
+3. Use the original one-point validation tolerance for the primary comparison and the registered tolerances for sensitivity analysis. The cascade considers parsing, structure, and type checks. Use the same 197 test tasks and resample the same tool groups when estimating paired differences.
+4. Report test accuracy, estimated cost per 1,000 tasks, savings, and 32B usage. For AIQ, use the same budget interval for each method, bounded by the mean costs of Always Small and Always Large on the test set, and allow both single-model endpoints in each frontier. Curves summarize the tested policy families and do not select the operating points.
+
+Outputs include `report.md`, `summary.csv`, `paired_comparisons.json`, `metadata.json`, and `tradeoff.png`. This is exploratory because the original test set has already been inspected. The comparison runs entirely on the cached data.
+
 ## 7. Route a new task
 
 ```bash

@@ -1,4 +1,4 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra,
@@ -31,6 +31,14 @@ Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger. 2017.
 \newblock In \emph{Proceedings of the 34th International Conference on Machine
   Learning}, volume~70 of \emph{Proceedings of Machine Learning Research},
   pages 1321--1330.
+
+\bibitem[{Hu et~al.(2024)Hu, Bieker, Li, Jiang, Keigwin, Ranganath, Keutzer,
+  and Upadhyay}]{hu2024routerbench}
+Qitian~Jason Hu, Jacob Bieker, Xiuyu Li, Nan Jiang, Benjamin Keigwin, Gaurav
+  Ranganath, Kurt Keutzer, and Shriyash~Kaustubh Upadhyay. 2024.
+\newblock \href {https://arxiv.org/abs/2403.12031} {{RouterBench}: A benchmark
+  for multi-llm routing system}.
+\newblock \emph{Preprint}, arXiv:2403.12031.
 
 \bibitem[{Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
   and Stoica}]{kwon2023vllm}
