@@ -18,7 +18,7 @@ from threadpoolctl import threadpool_limits
 
 from .common import digest, write_json, write_jsonl
 from .collect import paired_rows
-from .experiment import split_indices, metrics, predictions as original_predictions
+from .experiment import bootstrap_weights, split_indices, metrics, predictions as original_predictions
 from .features_v2 import extended_features, EXTENDED_FEATURES
 
 FAMILIES = {'query': [0], 'tool': list(range(5)), 'extended': list(range(14))}
@@ -169,12 +169,6 @@ def select(score, pred_cost, y, observed_cost, strategy, selection_mask, toleran
     # Always-large is an explicit candidate, so a feasible fallback always exists.
     selected = min(feasible, key=lambda m:(m['avg_cost_usd'],-m['accuracy'],m['parameter']))
     return {**selected,'accuracy_target':target,'selection_n':int(selection_mask.sum())}
-
-
-def bootstrap_weights(groups, repetitions=10000, seed=42):
-    unique, inverse = np.unique(groups, return_inverse=True)
-    counts = np.random.default_rng(seed).multinomial(len(unique), np.full(len(unique), 1/len(unique)), size=repetitions)
-    return counts[:, inverse].astype(float)
 
 
 def paired_stats(a, b, y, costs, weights, alpha=.05):

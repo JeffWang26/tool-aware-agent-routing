@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 from .common import read_jsonl, write_json
 from .experiment import split_indices
-from .exploration import folds, bootstrap_weights, paired_stats
+from .experiment import bootstrap_weights
+from .exploration import folds, paired_stats
 
 
 def main():

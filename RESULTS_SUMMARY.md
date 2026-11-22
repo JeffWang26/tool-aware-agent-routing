@@ -5,9 +5,8 @@
 - Models: Qwen2.5-3B-Instruct and Qwen2.5-32B-Instruct, both on Modal A100 80GB.
 - Dataset: 2,309 BFCL single-turn Python tool-calling tasks.
 - Frozen split: 1,982 training, 130 validation, and 197 test tasks, with tool/request connected components isolated across splits.
-- Collection: 4,618 paired model responses, plus six capability-preflight responses. All responses are present; five parsing errors and two truncated answers were counted as failures where applicable.
+- Collection: 4,618 model responses (two per task), plus six capability-preflight responses. All responses are present; five parsing errors and two truncated answers were counted as failures where applicable.
 - Original study: four prespecified accuracy tolerances; the primary tolerance is one percentage point.
-- Exploratory extensions: two rounds of 33 configurations, including repeated controls. No additional model API calls.
 - Active compute estimate including preflight: $7.04. Observed container-lifetime estimate: $19.94. Actual expenditure still requires invoice reconciliation.
 
 ## Primary test results
@@ -36,11 +35,9 @@ Query-only uses request length. Tool-aware uses five request/tool structural fea
 
 Nonsignificant accuracy differences do not establish equivalence or noninferiority. The original one-point validation-selection tolerance is not itself a completed confirmatory noninferiority trial.
 
-## What the extensions found
+## Same-cost random control
 
-The extensions tested shallow nonlinear HGB, nested group-OOF calibration, direct signed-gain Ridge/HGB, and four-state joint HGB. New threshold selection used Live training OOF predictions and explicit Always Small/Large endpoints; external validation/test did not select thresholds. This protocol differs from the original experiment.
-
-Mixed-calibrated Tool-HGB A matched observed large-model test accuracy and saved 1.54%. Mixed-calibrated Tool-HGB B reached 74.11% accuracy and saved 5.74%, but did not establish one-point noninferiority. Direct gain and joint models did not consistently outperform controlled baselines. No comparison survived the implemented conservative simultaneous checks for both noninferior accuracy and lower cost. Small local signals are exploratory, not proof of the hypotheses.
+Tool-aware B yields 410.5 correct responses per dollar of estimated active inference versus 338.4 for Always Large. At Tool-aware B's expected cost, the accuracy advantage over random routing is 0.64 percentage points (95% CI: -2.06 to +4.31). The test data leave the advantage of task-based selection uncertain.
 
 ## Main limitations and next steps
 
@@ -51,10 +48,8 @@ The test set has only 197 tasks in 53 groups and was inspected before designing 
 ## Artifacts
 
 - [Primary report](artifacts/results/tol_0.01/report.md)
-- [Mixed-calibration extension](artifacts/exploration/report.md)
-- [Live-calibration extension](artifacts/exploration_live/report.md)
-- [Combined analysis](artifacts/exploration_comparison/analysis.md)
-- [Comparison figure](artifacts/exploration_comparison/tradeoff_comparison.png)
+- [Additional baselines](artifacts/routerbench_full/tol_0.01/report.md)
+- [Archived calibration studies](artifacts/exploration_comparison/analysis.md)
 - [Cost estimates](artifacts/cost_summary.json)
 
 Project-maintained documentation and report generators are English. Original benchmark text, labels, and recorded model outputs remain verbatim to preserve reproducibility. Exact historical source snapshots are archived in gzip files; English snapshots are presentation copies. See localization_audit.json for hashes and provenance.

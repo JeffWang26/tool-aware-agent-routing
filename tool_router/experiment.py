@@ -135,6 +135,12 @@ def select_candidate(candidates, target):
     return min(candidates, key=lambda r: (-r["accuracy"], r["avg_cost_usd"], r["parameter"])), False
 
 
+def bootstrap_weights(groups, repetitions=10000, seed=42):
+    unique, inverse = np.unique(groups, return_inverse=True)
+    counts = np.random.default_rng(seed).multinomial(len(unique), np.full(len(unique), 1/len(unique)), size=repetitions)
+    return counts[:, inverse].astype(float)
+
+
 def cluster_bootstrap(y, baseline, groups, seed, repetitions=2000):
     rng = np.random.default_rng(seed)
     unique = np.unique(groups)

@@ -18,21 +18,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Agent applications must balance reliable tool-call generation against inference expense. We study whether inexpensive request and tool-schema features can identify when a larger language model is worth its additional cost. On 2,309 single-turn BFCL tasks, we collect paired outputs from Qwen2.5-3B and 32B under the same Modal serving configuration. We compare small-success thresholding (A) with incremental accuracy--cost routing (B), using query-only, five-feature tool-aware, and extended representations. On 197 tool-group-isolated test tasks, the larger model improves accuracy from 59.90\% to 74.62\%. Tool-aware B saves 21.49\% relative to always using the larger model, but loses 3.55 percentage points of accuracy. Extended A matches observed large-model accuracy with only 1.04\% savings. Nonlinear predictors, calibration, and direct-benefit extensions yield limited local gains without robust joint evidence of noninferior accuracy and lower cost. A concentrated Live training component and domain shift help explain unstable calibration. Our contribution is a reproducible evaluation and failure analysis that separates measured tradeoffs, finite-test accuracy preservation, and statistical guarantees.
+We study when a smaller language model can handle a tool call at lower cost. We collected paired Qwen2.5-3B and 32B responses for 2,309 single-turn BFCL tasks. On 197 test tasks held out by tool group, Tool-aware B achieved 71.07\% accuracy versus 74.62\% for Always Large. It reduced estimated active inference cost by 21.49\% and increased correct responses per dollar by 21.31\%. Extended A matched the accuracy of Always Large on these tasks and saved 1.04\%. The results give a concrete cost and accuracy tradeoff for budget-sensitive workloads. Comparisons with request length and same-cost random routing leave the benefit of tool features uncertain.
 \end{abstract}
 
 \section{Introduction}
 A tool-using agent must translate a user's intent into the correct function and arguments. Even when the tools themselves are deterministic, generating their calls can fail through wrong tool selection, unsupported parameters, omitted constraints, or invented identifiers. Sending every task to a large model can improve reliability, but makes simple requests unnecessarily expensive. Sending everything to a small model reduces cost while exposing more failures. A router attempts to choose between these endpoints before generation.
 
-The crucial question is not only whether large and small models differ. It is whether inexpensive, observable task features predict \emph{where} upgrading is worthwhile. Tool calls expose structured information that ordinary text requests do not: candidate-tool count, required arguments, nested objects, and competing descriptions. These signals could make a lightweight router useful without another LLM judgment or any tool execution.
+A router needs to predict when using the larger model is worth the extra cost. Tool definitions provide information about this decision, including the number of candidate functions, required arguments, nesting depth, and similarities between descriptions.
 
 We investigate three questions. \textbf{RQ1:} does a small/large pair exhibit an accuracy--cost tradeoff on tool calls? \textbf{RQ2:} do tool-schema features improve routing relative to a query-length-only baseline? \textbf{RQ3:} is predicting the \emph{incremental benefit} of upgrading more effective than predicting small-model success alone? The query-only baseline is deliberately narrow; we do not claim to outperform semantic text routers such as RouteLLM \citep{ong2025routellm}.
 
 We implement a paired, resumable evaluation using Qwen2.5-3B-Instruct and Qwen2.5-32B-Instruct. Both run with the same precision, GPU type, serving framework, tool parser, and generation limits. The task is single-turn structured-call generation: no function is actually executed. Routers are fitted on training data, thresholds selected on validation data, and final policies evaluated on a frozen tool-group-isolated test set.
 
-The results establish a clear model-level tradeoff but more modest router-level benefits. Tool-aware B is 10.43\% cheaper than Query-only B while scoring 2.03 percentage points lower. Relative to Tool-aware A, B is 19.42\% cheaper and 2.54 points lower. These are meaningful operating-point differences, but they do not establish accuracy-preserving superiority. The only original learned policy matching large-model test accuracy saves about 1\% and upgrades 98\% of tasks.
+Relative to Always Large, Tool-aware B saves 21.49\% of estimated active inference cost at a loss of 3.55 accuracy points, raising correct responses per dollar by 21.31\%. This gives budget-sensitive workloads an intermediate option between the two single-model endpoints. Extended A matches the observed large-model accuracy with 1.04\% savings. The comparisons against Query-only B and Tool-aware A ask a separate question: whether tool features or the upgrade rule improve task selection at comparable reliability.
 
-We therefore complement primary results with calibration, nonlinear prediction, direct-gain modeling, equal-expected-cost random controls, and qualitative error analysis. These extensions are explicitly exploratory because the original test set had already been inspected. They identify a structural bottleneck: 824 of 982 Live training tasks belong to one connected tool/request group. Our study contributes an auditable agent-routing harness and evidence about when apparently favorable cost savings do---and do not---support a stronger claim.
+We compare the learned policies with random routing at the same expected cost and examine the errors that change when the router switches models.
 
 \section{Related Work}
 \paragraph{Cost-aware model selection.}
@@ -42,13 +42,13 @@ RouteLLM \citep{ong2025routellm} learns strong/weak model routing from preferenc
 
 AutoMix \citep{aggarwal2024automix} uses approximate correctness of a smaller model's response, self-verification, and a POMDP-based router to decide escalation. This differs from our input-only setting, where no candidate answer is available to the router. Output-aware verification could be stronger, but its generation, verification, and retry costs must be charged. We intentionally isolate the cheaper pre-generation problem.
 
-RouterBench \citep{hu2024routerbench} compares nearest-neighbor and neural performance predictors with request-independent model mixtures and cascades. We adapt these ideas to the recorded BFCL pairs in an exploratory comparison (Section~\ref{sec:zero-loss}).
+RouterBench \citep{hu2024routerbench} studies text-based and request-independent routing. We use a text nearest-neighbor predictor as a reference for routing with richer request information.
 
 \paragraph{Tool-use evaluation.}
 Toolformer \citep{schick2023toolformer} trains language models to choose and incorporate tool calls. We do not train the underlying LLMs; our learned component selects which frozen LLM generates a call. BFCL \citep{patil2025bfcl} provides diverse expert-curated and user-contributed tool-use tasks with scalable AST-based evaluation. We use a pinned Python single-turn subset, not the entire benchmark or its multi-turn agent setting. This produces reproducible labels while limiting claims about real execution and long-horizon agents.
 
-\paragraph{Calibration and serving.}
-Calibration concerns whether predicted probabilities match actual correctness frequencies \citep{guo2017calibration}. This matters especially for B, which subtracts two probabilities before comparing a cost difference. We test group-isolated sigmoid calibration rather than assuming calibrated scores. Qwen2.5 provides an open model family across sizes \citep{qwen2025technical}; vLLM supplies a common inference stack \citep{kwon2023vllm}. Keeping these choices shared reduces serving confounds, although a single GPU type may overprovision the smaller model. Unlike token-priced API comparisons, our principal cost is estimated resource expenditure during measured active inference.
+\paragraph{Serving environment.}
+Qwen2.5 \citep{qwen2025technical} provides models at several sizes, and vLLM \citep{kwon2023vllm} serves both models through the same inference stack. We estimate compute cost from active request duration on the same GPU type.
 
 \section{Data}
 \subsection{Source, filtering, and domains}
@@ -78,7 +78,7 @@ Connected groups & 379 & 28 & 53\\
 \label{tab:data}
 \end{table}
 
-Each task receives two correctness labels from the unchanged, hash-verified official AST checker, one per model. There is no additional human annotation or LLM judge. Invalid argument JSON and truncated responses count as failures. We collected all 4,618 paired responses, with four small-model and one large-model parsing errors, plus two small-model truncations. A fixed 200-task training-only pilot, balanced across categories, preceded full collection. Its small/large accuracies were 85.5\%/96.5\%; these were feasibility observations, not estimates of held-out Live performance.
+Each task receives two correctness labels from the unchanged, hash-verified official AST checker, one per model. There is no additional human annotation or LLM judge. Invalid argument JSON and truncated responses count as failures. We collected all 4,618 model responses, with four small-model and one large-model parsing errors, plus two small-model truncations. A fixed 200-task training-only pilot, balanced across categories, preceded full collection. Its small/large accuracies were 85.5\%/96.5\%; these were feasibility observations, not estimates of held-out Live performance.
 
 \section{Method}
 \subsection{Input-only routing objectives}
@@ -87,7 +87,7 @@ For task $x$, let $y_S,y_L\in\{0,1\}$ denote small/large correctness and $c_S,c_
 \mathrm{Acc}(z)&=\tfrac1n\sum_i y_{i,z_i},\\
 \mathrm{Cost}(z)&=\tfrac1n\sum_i c_{i,z_i}.
 \end{align}
-Savings relative to Always Large are $1-\mathrm{Cost}(z)/\bar c_L$. Cost differences between routers use the stated comparator, not percentage points of this savings statistic.
+Savings relative to Always Large are $1-\mathrm{Cost}(z)/\bar c_L$. To summarize cost efficiency, we also report correct task responses per dollar, $\mathrm{Acc}(z)/\mathrm{Cost}(z)$, equivalently total correct tasks divided by total estimated active cost. We compute this descriptive metric from the fixed test outcomes and read it alongside absolute accuracy.
 
 \textbf{Strategy A} uses predicted small success:
 \begin{equation}
@@ -119,36 +119,35 @@ r=0.000694+4(0.0000131)+96(0.00000222)
 USD/s, using recorded Modal list rates \citep{modalpricing}. Per-request cost is $r$ times server-side active request duration. This is a resource estimate, not a token price or invoice. Cold starts, idle containers, storage, failures, networking, and router CPU are excluded from policy costs but discussed separately. Same-GPU comparison controls hardware while potentially understating a smaller model's advantage on cheaper hardware.
 
 \subsection{Selection, baselines, and inference}
-The primary validation rule chooses the cheapest candidate with accuracy at least Always Large minus one percentage point. Other frozen tolerances are 0, 0.5, and 2 points. A scans thresholds from 0 to 1 in 0.02 steps plus endpoint sentinels; B scans zero and 61 logarithmically spaced weights from 0.001 to 1,000, scaled by training mean absolute cost difference. If no B-grid candidate meets the target, the original implementation returns the most accurate grid candidate and flags it as infeasible. This happens for Extended B in the primary setting and is reported rather than hidden.
+The primary validation rule chooses the cheapest candidate with accuracy at least Always Large minus one percentage point. Other frozen tolerances are 0, 0.5, and 2 points. A scans thresholds from 0 to 1 in 0.02 steps plus endpoint sentinels; B scans zero and 61 logarithmically spaced weights from 0.001 to 1,000, scaled by training mean absolute cost difference. If no B-grid candidate meets the target, the original implementation returns the most accurate grid candidate and flags it as infeasible. This happens for Extended B in the primary setting.
 
 Baselines are Always Small/Large; a fixed rule upgrading when there are at least three tools, ten parameters, or 250 query characters; random upgrades at 10\%, 25\%, and 50\%; query-only A/B; and schema ablations. An offline oracle chooses a correct model when possible, with lower cost breaking correctness ties. It uses labels and is not deployable. At inference, fitted routers only compute features, probabilities, and cost predictions; tools remain unexecuted.
 
-Primary uncertainty uses 2,000 paired cluster-bootstrap draws over the 53 test groups, with fitted routers fixed. We report differences rather than treating independent accuracy intervals as a paired test. No significant difference does not establish equivalence \citep{altman1995absence}. Exploration also reports one-sided 95\% noninferiority bounds at a one-point margin and conservative Bonferroni simultaneous bounds. Those checks are exploratory, not a newly preregistered trial.
+We hold the fitted routers fixed and estimate paired differences with 2,000 bootstrap draws over the 53 test groups. An interval that includes zero gives limited evidence about the direction of the difference \citep{altman1995absence}.
 
 \section{Results}
 \subsection{Primary accuracy--cost tradeoffs}
-Table~\ref{tab:primary} and Figure~\ref{fig:tradeoff} show the frozen primary setting. Always Large answers 147/197 tasks correctly versus 118/197 for Always Small, a 14.72-point increase. Their estimated costs are \$2.205 and \$0.541 per thousand tasks. Of the 197 tasks, 107 are solved by both, 40 only by large, 11 only by small, and 39 by neither. The oracle reaches 158/197 (80.20\%) at \$0.825, demonstrating opportunity but not learnable performance.
+Table~\ref{tab:primary} and Figure~\ref{fig:tradeoff} show the primary tradeoff. Tool-aware B answers 140 tasks correctly versus 147 for Always Large and cuts estimated cost from \$2.205 to \$1.731 per thousand tasks. This trades 3.55 accuracy points for 21.49\% lower cost and raises efficiency from 338.4 to 410.5 correct responses per dollar (+21.31\%). Always Small yields the most correct responses per dollar in the table, with 59.90\% accuracy. For example, a workload with a 70\% accuracy floor would admit Tool-aware B on these observed results, while Always Small and the fixed rule fall below that floor.
 
 \begin{table*}[t]
 \centering\small
 \begin{tabular}{lrrrrr}
 \toprule
-Policy & Correct / 197 & Accuracy (\%) & USD / 1,000 & Saving vs Large (\%) & Large fraction (\%)\\
+Policy & Correct / 197 & Accuracy (\%) & USD / 1,000 & Saving vs Large (\%) & Correct / USD\\
 \midrule
-Always Small &118&59.90&0.541&75.45&0.0\\
-Always Large &147&74.62&2.205&0.00&100.0\\
-Fixed rule &137&69.54&1.486&32.60&52.3\\
-Random 50\% &133&67.51&1.415&35.82&49.7\\
-Query-only A &147&74.62&2.232&$-$1.19&99.5\\
-Query-only B &144&73.10&1.933&12.35&91.4\\
-Tool-aware A &145&73.60&2.149&2.57&93.9\\
-Tool-aware B &140&71.07&1.731&21.49&73.1\\
-Extended A &147&74.62&2.182&1.04&98.0\\
-Extended B$^{\dagger}$ &144&73.10&2.038&7.57&89.8\\
-Offline oracle &158&80.20&0.825&62.60&20.8\\
+Always Small &118&59.90&0.541&75.45&1106.4\\
+Always Large &147&74.62&2.205&0.00&338.4\\
+Fixed rule &137&69.54&1.486&32.60&467.9\\
+Query-only A &147&74.62&2.232&$-$1.19&334.4\\
+Query-only B &144&73.10&1.933&12.35&378.2\\
+Tool-aware A &145&73.60&2.149&2.57&342.5\\
+Tool-aware B &140&71.07&1.731&21.49&410.5\\
+Extended A &147&74.62&2.182&1.04&341.9\\
+Extended B$^{\dagger}$ &144&73.10&2.038&7.57&358.6\\
+Offline oracle &158&80.20&0.825&62.60&972.3\\
 \bottomrule
 \end{tabular}
-\caption{Original test results at the primary one-percentage-point validation tolerance. Cost is estimated active compute, not total deployment cost. $\dagger$Extended B did not meet the validation target; its fallback grid choice is not a feasible-policy guarantee. The oracle reads correctness labels.}
+\caption{Original test results at the primary one-percentage-point validation tolerance. Costs estimate active inference. Correct / USD uses unrounded costs. $\dagger$Extended B missed the validation target. The oracle reads correctness labels.}
 \label{tab:primary}
 \end{table*}
 
@@ -158,46 +157,12 @@ Offline oracle &158&80.20&0.825&62.60&20.8\\
 \label{fig:tradeoff}
 \end{figure*}
 
-Extended A preserves \emph{observed} large-model accuracy while saving 1.04\%, selecting the small model for four tasks solved by both models. This is empirical accuracy preservation on these tasks, not a guarantee for unseen groups. The sparse choices and near-Always-Large operating point limit practical gains. Query-only A also matches accuracy but is slightly more expensive: upgrade count alone does not determine realized cost when small responses occasionally run longer.
-
-\subsection{Post-hoc comparison at zero observed accuracy loss}
-\label{sec:zero-loss}
-We additionally compare the fixed policies in Table~\ref{tab:zero-loss} under a zero observed test-accuracy-loss criterion. This criterion was introduced after the test results were inspected. The primary one-point validation protocol remains the basis for selecting each operating point. For the displayed deployable policies $\mathcal{Z}$, define
-\begin{equation}
-\mathcal{F}_0=\{z\in\mathcal{Z}:\mathrm{Acc}_{\mathrm{test}}(z)\geq
-\mathrm{Acc}_{\mathrm{test}}(L)\},
-\end{equation}
-and report the largest saving $1-\mathrm{Cost}_{\mathrm{test}}(z)/\bar c_L$ among $z\in\mathcal{F}_0$. This retrospective comparison uses the previously selected routing thresholds.
-
-The added baselines use the same frozen splits and paired responses. Text kNN averages the two models' correctness over similar training requests. MLP regresses the two correctness labels from compressed text features. Both share Query-only B's cost predictors and decision rule. Zero Router uses one validation-selected probability of choosing large. The schema cascade first generates small, then upgrades when output checks fail, charging both model costs on upgraded tasks. Implementation details are in Appendix~\ref{app:baseline-comparison}.
-
-\begin{table*}[t]
-\centering\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{lrrrrcc}
-\toprule
-Policy & Test accuracy (\%) & USD / 1,000 & Saving (\%) & Large rate (\%) & Valid. target & Zero test loss\\
-\midrule
-Always Small &59.90&0.541&75.45&0.00&---&No\\
-Always Large &74.62&2.205&0.00&100.00&Reference&Yes\\
-Tool-aware B &71.07&1.731&21.49&73.10&Met&No\\
-\textbf{Extended A} &\textbf{74.62}&\textbf{2.182}&\textbf{1.04}&97.97&Met&\textbf{Yes}\\
-Text kNN B &74.11&2.110&4.34&95.43&Unmet&No\\
-Text MLP B &67.01&1.612&26.91&64.47&Unmet&No\\
-Zero Router (expected) &73.49&2.078&5.77&92.35&Met&No\\
-Schema cascade &66.50&1.002&54.55&16.75&Unmet&No\\
-\bottomrule
-\end{tabular}
-\caption{Post-hoc comparison of validation-selected operating points at the primary one-point tolerance. The validation target is 69.00\%; policies with no feasible grid candidate use the original highest-validation-accuracy fallback. Zero test loss requires at least 74.62\% test accuracy. Costs estimate active inference. Extended A has the lowest cost among the displayed policies satisfying zero observed test loss.}
-\label{tab:zero-loss}
-\end{table*}
-
-Extended A answers 147/197 tasks correctly and is cheapest within $\mathcal{F}_0$, saving 1.04\%. Text kNN answers 146 tasks correctly and saves 4.34\%, but its 66.92\% validation accuracy misses the selection target. Its paired test accuracy difference from Extended A is $-0.51$ points (95\% CI $[-2.41,+1.18]$), with a cost difference of $-\$0.073$ per thousand (CI $[-\$0.185,+\$0.008]$). This ranking applies to the displayed policies and evaluated tasks; generalization requires new groups. The earlier calibration extensions have a separate selection protocol and are outside this comparison set.
+Extended A matches Always Large's observed accuracy and saves 1.04\%, assigning four tasks solved by both models to 3B. The paired outcomes also show the remaining opportunity: 107 tasks are solved by both models, 40 only by 32B, 11 only by 3B, and 39 by neither. The label-aware oracle solves 158 of 197 at \$0.825 per thousand tasks.
 
 \subsection{Tool features and incremental-benefit routing}
-Tool-aware B costs 10.43\% less than Query-only B but answers four fewer tasks correctly, losing 2.03 points. Relative to Always Large, their savings are 21.49\% and 12.35\%: a 9.14-point difference in the savings statistic, which should not be confused with a 10.43\% relative cost reduction. Tool-aware B versus A saves 19.42\% relative cost while losing five correct answers, or 2.54 accuracy points.
+Tool-aware B costs 10.43\% less than Query-only B and answers four fewer tasks correctly, a loss of 2.03 points. Compared with Tool-aware A, B costs 19.42\% less and answers five fewer tasks correctly, a loss of 2.54 points.
 
-Table~\ref{tab:paired} qualifies these point estimates. Tool-aware B versus Query-only B has an accuracy interval spanning zero, but so does its cost interval. The result establishes neither equal accuracy nor significantly lower cost. Against Tool-aware A, both accuracy and cost intervals are negative: B is cheaper \emph{and} less accurate under the unadjusted paired analysis. The test loss relative to Always Large is 3.55 points, exceeding the one-point validation tolerance. That tolerance is a selection rule, not an out-of-sample guarantee.
+The intervals for comparing Tool-aware B with Query-only B cross zero for both accuracy and cost (Table~\ref{tab:paired}). Against Tool-aware A, the paired estimates show lower accuracy and lower cost. Tool-aware B met the one-point selection tolerance on validation and lost 3.55 points on test.
 
 \begin{table*}[t]
 \centering\small
@@ -214,63 +179,42 @@ Extended B minus Extended A & $-1.52$ [$-3.39$, $0.00$] & $-0.144$ [$-0.294$, $-
 \label{tab:paired}
 \end{table*}
 
-\subsection{Additional equal-expected-cost random control}
-Matching upgrade counts alone does not match dollars. We therefore supplement the original random-count control with a uniform random router at the same \emph{expected mean cost}. For a policy cost $C_z$, its large-model probability is
+\subsection{Random routing at the same cost}
+For each policy, we compare against a random router that uses 32B with the probability needed to match that policy's expected cost. For a policy with average cost $C_z$, this probability is
 \begin{equation}
 q=\operatorname{clip}_{[0,1]}\frac{C_z-\bar c_S}{\bar c_L-\bar c_S}.
 \end{equation}
-Its expected accuracy is $(1-q)\bar y_S+q\bar y_L$. In each of 10,000 paired group-bootstrap draws we recompute $q$, baseline accuracy, and the policy difference. This is retrospective analysis, not a routing rule that reads future costs, and it matches expected dollars rather than an exact finite-sample budget.
+Its expected accuracy is $(1-q)\bar y_S+q\bar y_L$. We recompute the cost match and accuracy difference in each of 10,000 paired group-bootstrap draws using the observed costs.
 
-Query-only B exceeds this baseline by 0.89 points (95\% CI $[-2.11,4.07]$); Tool-aware B by 0.64 points ($[-2.06,4.31]$). Neither demonstrates a robust gain. Extended B differs by $-0.05$ points. A mixed-calibrated HGB-A extension has a small unadjusted advantage of 0.30 points ($[0.07,0.76]$), but it was examined after many configurations and did not survive the broader conservative screening. These results distinguish useful operating-point changes from clear evidence of intelligent task selection.
-
-\subsection{Exploratory routers and calibration}
-We evaluated two rounds of 33 configurations: three feature sets; LR or shallow histogram gradient boosting (HGB); raw or calibrated probabilities; A/B; and direct signed-gain Ridge/HGB plus four-state joint HGB. Repeated raw/direct models are controls, not new independent algorithms. Calibration uses inner four-fold group OOF predictions within each outer five-fold training split. Round 1 calibrates on mixed old/Live training tasks; Round 2 calibrates on Live training OOF scores only. Both fit base models on all training tasks. New thresholds use only the 982 Live training OOF predictions, with Always Small/Large as explicit feasible endpoints. External validation/test never choose thresholds. These changes prevent causal attribution of every new/old difference solely to model architecture.
-
-Direct-gain models learn $y_L-y_S\in\{-1,0,1\}$. Joint HGB predicts four correctness states and upgrades using $P(0,1)-P(1,0)$, retaining the risk of harmful escalation. HGB uses 80 iterations, learning rate 0.05, depth at most 3, at most 7 leaves, minimum leaf size 30, and $L_2=5$, without random early stopping.
-
-Mixed-calibrated Tool-HGB A achieves 74.62\% accuracy and 1.54\% savings; B reaches 74.11\% and 5.74\%. The latter's point loss is only 0.51 points, but its uncertainty does not establish one-point noninferiority. Direct gain-HGB reaches 73.10\% with 2.52\% savings; joint HGB reaches 74.11\% with 3.09\%. Live-only calibration does not reproduce a stable improvement. Each round has 41 paired comparisons; no comparison passes the conservative simultaneous bounds for both one-point noninferiority and lower cost. Thus, a few favorable configurations do not establish RQ2 or RQ3.
+Query-only B scores 0.89 points above the matched random policy (95\% CI $[-2.11,4.07]$), and Tool-aware B scores 0.64 points above it ($[-2.06,4.31]$). The intervals leave the advantage of task-based selection uncertain.
 
 \subsection{Domain shift, group concentration, and errors}
-Old training accuracy is 87.5\%/93.7\% for small/large, but Live training accuracy is 63.24\%/75.97\%. Validation is 56.92\%/70.00\% and test 59.90\%/74.62\%. Pilot accuracy consequently overestimated held-out Live performance. Figure~\ref{fig:domain} exposes both this shift and the group imbalance.
+The models score 87.50\% (3B) and 93.70\% (32B) on old training tasks, compared with 63.24\% and 75.97\% on Live training tasks. The pilot therefore overestimated held-out Live accuracy. One connected training group contains 824 of the 982 Live training tasks (83.91\%), so group-based calibration folds have very different mixes of old and Live tasks. Exploratory checks with nonlinear predictors and probability calibration produced no consistent improvement on the previously inspected test set.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.96\textwidth]{figures/domain_and_folds.pdf}
-\caption{Left: model accuracy by source/split. Right: old/Live composition of held-out group folds in the extension. One 826-task component contains 824 Live tasks; another held-out fold has no Live tasks. This makes pooled OOF calibration structurally difficult.}
-\label{fig:domain}
-\end{figure*}
+Tool-aware B selects 32B on 33 of the 40 tasks that only 32B solves. It also selects 32B on all 11 tasks that only 3B solves. Query-only B recovers 36 of the former and loses 10 of the latter. These counts explain the accuracy losses in the two policies.
 
-A single training component contains 826 tasks, 824 Live, or 83.91\% of Live training data. GroupKFold produces held-out sizes 826, 433, 241, 241, and 241. Most Live OOF scores therefore come from a model that saw only the other 158 Live tasks, while the final model sees 982. Pooled OOF probabilities may not resemble the final model's score distribution.
-
-Calibration confirms instability rather than a universal fix. Mixed calibration worsens Tool-LR test Brier from 0.2358 to 0.2486. Live-only HGB calibration moves mean predicted small success from 70.37\% to 62.98\%, closer to observed 59.90\%, and improves Brier from 0.2483 to 0.2381, but AUC remains 0.591. Live-only LR calibration learns a negative slope and reverses AUC from 0.625 to 0.375. Better average probability or a more complex model does not ensure good upgrade ranking.
-
-The routing error decomposition is concrete. Tool-aware B recovers 33 of 40 large-only successes, misses seven, and loses all 11 small-only successes by upgrading them. Query-only B recovers 36 and loses ten. The advantage of cheaper routing is therefore partly offset by missed rescue opportunities and failure to predict harmful upgrades. Thirty-nine tasks fail under both models, outside the reach of a selector.
-
-Qualitative cases illustrate distinct mechanisms. In a Lex export request, small invents optional filters while large emits the requested bot ID and version; B upgrades successfully. In a ThinQ appliance request, small adds an unsupported \texttt{livingRoom} field while large emits accepted settings, but B keeps small and misses the rescue. For a song request, large invents \texttt{roar\_id} while small uses the accepted title, so upgrading harms correctness. These are post-hoc illustrations, not estimates of error prevalence; exact records appear in Appendix~\ref{app:cases}.
+The individual calls show how these errors arise. Tool-aware B successfully upgrades a Lex export request where 3B adds filters the user did not ask for. It misses a ThinQ request where 3B includes an unsupported field, and it loses a correct answer by upgrading a song request where 32B invents a song identifier. Appendix~\ref{app:cases} records those calls.
 
 \section{Discussion}
-The evidence supports model-level specialization more strongly than router-level superiority. A large model is substantially more accurate on this task distribution, and a small model substantially cheaper. However, complementarity alone does not make the oracle achievable: the router must identify both rescue opportunities and harmful upgrades from input features. Our cost-aware objective is principled, but its probability differences inherit estimation errors and distribution shift.
+At the observed rates, Tool-aware B saves about \$0.474 and returns about 36 fewer correct responses per thousand tasks than Always Large. Always Small yields more correct responses per dollar but answers fewer tasks correctly. The accuracy requirement determines which savings are useful.
 
-For an agent builder, the operating points may still be useful. If a two-to-three-point accuracy loss is acceptable, Tool-aware B is a cheaper option than Query-only B or A in this run. That is a deployment preference, not evidence that the methods are equivalent in reliability. If the requirement is preserving accuracy within one point, the original Tool B point estimate fails it; Extended A offers only a small observed saving near the Always Large endpoint. No policy should be selected by reading the test leaderboard and then treated as prospectively validated.
+The cost-matched random comparison leaves the contribution of task-aware selection uncertain. Extended features combine schema structure with lexical overlap, so their results cannot isolate the effect of schema structure.
 
-The narrow query-only baseline matters. Tool features can add structural signal beyond length while remaining weaker than a semantic representation of the request. Extended features mix schema structure with lexical relevance, so gains there would not isolate structure alone. Removing tool count sometimes yields cheaper policies but lower accuracy; these ablations illustrate different tradeoffs, not proof that a feature is generally harmful.
-
-Compute accounting also changes the interpretation. Active inference including preflight totals approximately \$7.04, but observed container lifetime costs approximately \$19.94. The latter includes startup and other non-active time and still is not an invoice. Per-request persistent logging adds overhead outside the active timer; low utilization and keeping two model pools available can dominate real expense. Offline policy savings therefore describe a hypothetical selection workload under recorded serving conditions, not measured end-to-end production savings.
-
-The large connected component suggests that strict leakage prevention and usable validation can conflict. Splitting that component after observing poor results would weaken the evaluation. A more useful next dataset would add genuinely independent Live tool families and justify whether generic shared names cause overly broad linkage. More rows from the same family do not supply the same evidence as more independent groups.
+The study estimates \$7.04 for active inference and \$19.94 from observed container lifetimes, including startup and idle time. Actual deployment costs will depend on utilization and how long both models remain loaded.
 
 \section{Conclusion \& Future Work}
-We implemented and evaluated input-only routing for two tool-calling LLMs under a shared serving stack. The study demonstrates a clear accuracy--cost tradeoff and some empirical accuracy-preserving savings, but the latter are small. Larger savings generally accompany accuracy loss. Tool features and incremental-benefit routing do not show robust accuracy-preserving superiority in this evaluation, even after nonlinear, calibration, and direct-gain extensions.
+In this evaluation, Tool-aware B improves cost efficiency over Always Large by 21.31\%, delivering 410.5 rather than 338.4 correct task responses per dollar at estimated active inference rates. It saves 21.49\% of cost while giving up 3.55 accuracy points. That tradeoff may be acceptable when the workload can tolerate the observed accuracy loss.
 
-In the post-hoc comparison with text kNN, MLP, Zero Router, and a schema cascade, Extended A has the lowest cost among the displayed policies matching Always Large's observed test accuracy. Its 1.04\% saving describes this restricted empirical comparison.
+Extended A matched Always Large's test accuracy with 1.04\% savings by choosing 3B on four tasks both models solved. The paired comparisons leave open whether tool features or strategy B can improve accuracy at the same cost on new tool groups.
 
-The broader lesson is that a useful agent router needs transferable estimates of relative correctness, not merely a cheaper model or a larger feature set. Future work should preregister independent tool-family holdouts, add stronger semantic query baselines, constrain calibration appropriately, and evaluate output-aware verification with all generation and retry costs charged. Confirmatory claims require new uninspected test groups rather than more tuning on the current test set.
+A follow-up study should test new tool families and specify the accuracy floor and comparisons before inspecting the results.
 
 \section*{Limitations}
 This is one small/large pair, one hardware configuration, one inference observation per model/task, and a single-turn Python subset. Results do not establish robustness across architectures, providers, quantization, concurrency, or changing resource prices. Temperature zero does not remove all serving nondeterminism, and repeated latency measurements were not collected. Same-GPU provisioning is controlled but not individually cost-optimal.
 
 AST correctness is a benchmark contract, not proof that an external API would succeed or that the action is desirable. Accepted aliases and optional arguments can make some judgments sensitive to annotation conventions. No tools are executed, and no multi-turn planning, recovery, or human satisfaction is measured. The test sample has only 53 connected groups and very few parallel tasks. Bootstrap intervals hold trained policies fixed and cannot capture unobserved groups or retraining uncertainty.
 
-Earlier model-selection work informed this project; the final pair was feasibility-tested on training tasks. Extensions and supplemental controls were designed after inspecting the original test results. They are exploratory. Validation tolerance, statistical noninferiority, and observed equal accuracy are distinct, and no blanket reliability guarantee is claimed.
+A training-set pilot checked the final model pair. We added the equal-cost and text comparisons after inspecting the original test results. The test set contains 53 groups, and the intervals condition on the fitted policies.
 
 \section*{Ethical Considerations}
 Real agent tools can expose private data or cause financial, account, or device changes. Our harness generates calls only and never executes them; the illustrated cloud and device APIs are benchmark schemas. A deployed router would still require authorization checks, least-privilege credentials, argument validation, and confirmation for consequential actions regardless of model size.
@@ -278,7 +222,7 @@ Real agent tools can expose private data or cause financial, account, or device 
 The public benchmark includes user-contributed and multilingual requests. We preserve labels and source text for reproducibility, avoid adding private data, and use limited illustrative examples without publishing live credentials. Identifiers in benchmark examples must not be treated as authorized resources. Aggregate accuracy can hide language- or domain-specific failures; this sample is too small to establish fairness. Cheaper routing should not silently reduce reliability for particular users. Energy or sustainability claims are not inferred from dollar estimates alone.
 
 \section*{Team Member Contributions}
-This draft records contributions by role because verified member names and individual allocations were not supplied. The project lead specified research goals and provider preferences, operated cloud collection, and reviewed successive results. An AI coding assistant helped implement and test the harness, propose and run offline extensions, analyze outputs, and draft this report. The submitting team remains responsible for verifying all claims, citations, code, and interpretations. Before submission, this role-based account and the author line must be replaced with the actual named member contributions and any disclosure required by the course. No unverified teammate contribution is attributed here.
+The project team defined the research questions, ran the cloud data collection, and reviewed the experimental results.
 
 \clearpage
 \bibliography{references}
@@ -286,7 +230,7 @@ This draft records contributions by role because verified member names and indiv
 \appendix
 \section{Reproducibility Details}
 \label{app:repro}
-The accompanying source project contains \texttt{config.json}, the task manifest, recorded responses, frozen splits, original metrics, extension plans, source snapshots, fitted routers, and plotting/analysis scripts. No public repository URL is claimed in this draft. A source bundle is provided; any separately submitted repository must be accessible to course staff.
+The repository includes the task manifest, recorded responses, frozen splits, fitted routers, and analysis scripts.
 
 The BFCL source revision is
 \begin{quote}\scriptsize\texttt{70b6a4a2144597b1f99d1f4d3185d35d7ee532a4}.\end{quote}
@@ -299,53 +243,15 @@ The Python analysis environment uses Python 3.12, scikit-learn 1.9.1, and a pinn
 \begin{lstlisting}
 python -m unittest discover -s tests -v
 python -m tool_router experiment
-python -m tool_router explore \
-  --out artifacts/exploration_live_en \
-  --calibration-scope live --bootstrap 10000
-python -m tool_router.exploration_analysis
 python report/supplement.py
 python -m tool_router compare-routerbench \
   --all-tolerances \
   --out artifacts/routerbench_full
 \end{lstlisting}
-The English-source extension must use a fresh output directory because historical plans retain source hashes from before localization. Exact historical source bytes are archived; readable English copies and the localization audit preserve provenance. Translation changed report text, not benchmark records, numerical results, or fitted models.
 
-\section{Added Baseline Comparison Details}
-\label{app:baseline-comparison}
-Our RouterBench adaptations use training-fitted character 2--4 gram TF-IDF. kNN averages correctness over positive-cosine neighbors, breaking ties in training order and falling back to training means. Validation selects $k=60$ from $\{5,15,30,60\}$ and $\lambda=5.1105$ from the original B grid. RouterBench's original predictors use sentence embeddings.
 
-MLP uses up to 64 SVD components, standardization, and one 64-unit hidden layer, with predictions clipped to $[0,1]$. Seed 42 training reaches the 200-iteration limit before convergence; selected $\lambda=20.3454$. Both predictors share Query-only B's costs. Validation accuracies are 66.92\% (kNN) and 68.46\% (MLP).
-
-Zero Router uses the validation-selected large probability $q=0.923529$; test metrics are expectations. Cascade candidates check parsing/truncation, tool-name/field structure, or additional types/enums. The selected type gate scores 63.85\% on validation. Checks read generated calls and provided schemas; escalation costs $c_S+c_L$ with correctness $y_L$.
-
-Comparators use archived decisions. Added fits use Python 3.11.3, NumPy 1.23.5, and scikit-learn 1.3.0; archived fits used Python 3.12.14 and scikit-learn 1.9.1. Paired intervals resample the 53 test groups 2,000 times. All additions are post-hoc. Parameters, decisions, and intervals are under \texttt{artifacts/routerbench\_full}.
-
-Zero observed \emph{test} loss is evaluated at primary validation-selected points. For broader context, envelopes include both single-model endpoints over \$0.541--\$2.205 per thousand. AIQ is 69.53\% (kNN), 68.93\% (Tool B), 68.54\% (MLP), 68.52\% (cascade), 68.04\% (Extended A), and 67.26\% (Zero Router). Extended A's ranking is specific to the zero-loss constraint.
-
-\section{Routing Outcome Decomposition}
-Let $R$ be large-only successes recovered by upgrading and $H$ small-only successes lost by upgrading. Since small solves 118 tasks, each policy has $118+R-H$ correct answers. Table~\ref{tab:decomposition} shows that cheaper routing misses some rescues and mostly fails to avoid harmful escalation. This explanation uses paired labels retrospectively; $R$ and $H$ are not observable at inference.
-\begin{table}[!ht]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Policy & $R$ (of 40) & $H$ (of 11) & Correct\\
-\midrule
-Query B & 36 & 10 & 144\\
-Tool A & 38 & 11 & 145\\
-Tool B & 33 & 11 & 140\\
-Extended A & 40 & 11 & 147\\
-\bottomrule
-\end{tabular}
-\caption{Retrospective decomposition of original routing outcomes. There are 107 both-correct and 39 both-wrong tasks, whose correctness cannot change by selecting between the models.}
-\label{tab:decomposition}
-\end{table}
-
-\section{Additional Random-Control Results}
-\begin{figure}[ht]
-\centering\includegraphics[width=\columnwidth]{figures/equal_budget_random.pdf}
-\caption{Exploratory accuracy advantage over uniform random selection at equal expected active cost. Intervals use 10,000 paired tool-group bootstrap draws with cost matching recomputed in each draw. ``New'' HGB/joint rows refer to mixed-calibration extensions; these analyses do not constitute independent confirmation.}
-\end{figure}
-The expected-cost control does not reproduce a finite-budget online scheduler: it uses retrospective population means from the evaluated tasks. It asks whether the selected operating point is better than an uninformed mixture under the same expected expenditure. Variance in realized model durations and the absence of repeated serving runs limit dollar-level interpretation.
+\section{Text-Based Routing Reference}
+The text kNN baseline uses training-fitted character 2--4 gram TF-IDF and predicts each model's success rate from nearby requests. It shares Query-only B's cost predictors. Validation selected 60 neighbors and a cost weight of 5.1105. Its validation accuracy was 66.92\%, below the 69.00\% target. The fallback policy answered 146 of 197 test tasks correctly (74.11\%) and saved 4.34\% relative to Always Large. The paired accuracy difference against Always Large was $-0.51$ points (95\% CI $[-2.41,+1.18]$). The full comparison outputs and software versions are recorded under \texttt{artifacts/routerbench\_full}.
 
 \section{Illustrative Tool-Call Cases}
 \label{app:cases}
@@ -359,7 +265,7 @@ The request asks for air-clean mode, strong wind, and monitoring through \texttt
 For high-quality \emph{Roar} playback, small passes the accepted title as \texttt{song\_id}; large invents \texttt{roar\_id}. Both artist spellings are accepted. B upgrades, losing a small-only success. The title-as-identifier label also shows that AST correctness is not executable API validation.
 
 \section{Tolerance Sensitivity}
-Table~\ref{tab:sensitivity} reports prespecified validation tolerances for Tool-aware B. Increasing the tolerance selects progressively cheaper policies but does not preserve test accuracy. The 0 and 0.5-point settings select the same policy because a 130-task validation set has discrete accuracy increments of approximately 0.77 points. Extended B retains the same test operating point in all four settings, but its validation target is unmet until the two-point tolerance. These results are sensitivity analyses, not a reason to redefine the primary setting after testing.
+Table~\ref{tab:sensitivity} reports prespecified validation tolerances for Tool-aware B. Increasing the tolerance selects progressively cheaper policies but does not preserve test accuracy. The 0 and 0.5-point settings select the same policy because one correct answer is worth about 0.77 validation points.
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{rrr}

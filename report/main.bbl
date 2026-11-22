@@ -1,4 +1,4 @@
-\begin{thebibliography}{11}
+\begin{thebibliography}{10}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra,
@@ -22,15 +22,6 @@ Lingjiao Chen, Matei Zaharia, and James Zou. 2023.
 \newblock \href {https://arxiv.org/abs/2305.05176} {{FrugalGPT}: How to use
   large language models while reducing cost and improving performance}.
 \newblock \emph{Preprint}, arXiv:2305.05176.
-
-\bibitem[{Guo et~al.(2017)Guo, Pleiss, Sun, and
-  Weinberger}]{guo2017calibration}
-Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger. 2017.
-\newblock \href {https://proceedings.mlr.press/v70/guo17a.html} {On calibration
-  of modern neural networks}.
-\newblock In \emph{Proceedings of the 34th International Conference on Machine
-  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research},
-  pages 1321--1330.
 
 \bibitem[{Hu et~al.(2024)Hu, Bieker, Li, Jiang, Keigwin, Ranganath, Keutzer,
   and Upadhyay}]{hu2024routerbench}

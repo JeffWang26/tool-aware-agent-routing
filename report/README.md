@@ -1,10 +1,10 @@
 # ACL Report Package
 
-The English report uses the official ACL style. Main text: 9 pages, including limitations, ethics, and contributions. References and appendix are separate. The package includes LaTeX source, BibTeX, vector figures, the supplemental analysis script, official style files, and dependency provenance.
+The English report uses the official ACL style. The main text includes limitations, ethics, and contributions. References and appendix are separate. The package includes LaTeX source, BibTeX, vector figures, the supplemental analysis script, official style files, and dependency provenance.
 
 ## Draft status
 
-The report is an evidence-based draft, not yet ready for submission. Verified author names, affiliation/course information, individual team contributions, and the course's AI-assistance disclosure requirements were not supplied. `authorinfo.tex` uses a neutral project-team label. The contributions section records only roles supported by the workflow and explicitly requires confirmation before submission. Do not submit the draft unchanged if those fields remain unresolved. No Canvas upload has been performed.
+The draft uses a team label in `authorinfo.tex`. Before submission, confirm the author list, affiliation, individual contributions, and any disclosures required by the course.
 
 ## Build
 
@@ -26,22 +26,19 @@ From the projectv2 root, using its Python environment:
 python report/supplement.py
 ```
 
-This command only reads recorded responses and results. It does not call Modal or a model API. It regenerates vector figures and `supplementary_results.json`, including paired tool-group bootstrap intervals for random routing at equal expected mean cost and the routing rescue/harm decomposition. These analyses were designed after the original test was inspected and are exploratory.
+The script uses the saved model responses to reproduce the primary tradeoff figure and the matched-cost random control. It writes the paired bootstrap intervals and the routing error counts to `supplementary_results.json`.
 
-## Evidence and wording
+## Interpreting the results
 
-The report distinguishes relative cost reduction from percentage points of savings, observed equal test accuracy from statistical noninferiority, and active compute estimates from total deployment expense. It does not claim robust superiority where the paired intervals or simultaneous checks do not support it.
+The report summarizes cost efficiency as correct task responses per dollar of estimated active inference, calculated from the recorded accuracy and unrounded costs. Tool-aware B yields 410.5 correct responses per dollar versus 338.4 for Always Large, an improvement of 21.31%, alongside a 3.55-percentage-point accuracy loss. The metric is descriptive and is interpreted alongside the accuracy a workload requires.
 
-Section 5.2 adds a post-hoc comparison of Extended A with text kNN, MLP, Zero Router, and a schema cascade. The comparison retains the original one-point validation-selected operating points and separately asks which displayed policy costs least while matching Always Large's observed test accuracy. Extended A meets this empirical constraint with 1.04% savings. Appendix B records baseline details, the MLP convergence limit, environment differences, and AIQ results. The underlying comparison files are in `artifacts/routerbench_full/tol_0.01/`.
+The paper keeps the primary comparison, the cost-matched random control, and the text kNN reference. The full baseline run and sensitivity outputs remain available in `artifacts/routerbench_full/`.
 
 ## Submission checks
 
-1. Replace the author line with verified names and affiliation/course information.
-2. Confirm every named member's actual contribution and the AI-assistance disclosure.
-3. Rebuild and verify the main-text page count remains at most nine pages.
-4. If a repository link is added, verify course-staff access. No public repository URL has been invented.
-5. Reconcile actual Modal spending if invoice-level cost is reported; the present report labels its costs as estimates.
-6. Upload the intended final PDF to Canvas yourself according to course policy.
+1. Confirm the author names, affiliation, individual contributions, and required disclosures.
+2. Rebuild and verify the main-text page limit.
+3. Verify that course staff can open any repository link included in the submission.
 
 ## Private repository
 

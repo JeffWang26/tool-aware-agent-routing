@@ -14,9 +14,9 @@ from sklearn.preprocessing import StandardScaler
 
 from .common import query, read_jsonl, write_json, write_jsonl
 from .experiment import (
-    cost_weight_grid, decisions, metrics, predict_costs, run_experiment, select_candidate, split_indices, write_csv,
+    bootstrap_weights, cost_weight_grid, decisions, metrics, predict_costs, run_experiment,
+    select_candidate, split_indices, write_csv,
 )
-from .exploration import bootstrap_weights
 from .provider import json_schema
 
 

@@ -1,15 +1,15 @@
 {
-  "main_pages": 9,
+  "main_pages": 6,
   "reference_pages": 1,
-  "appendix_pages": 2,
-  "total_pages": 12,
+  "appendix_pages": 1,
+  "total_pages": 8,
   "required_sections_verified": true,
   "overfull_boxes": 0,
   "unresolved_references": 0,
   "paid_model_calls_for_report": 0,
   "author_and_named_contributions_pending": true,
-  "pdf_sha256": "94b891d21d6d01ec7c6b3f5c98d92a3b51c3de8ed0b941b259c70cee9616871a",
-  "visual_review": "All 12 final pages reviewed as rendered PNGs; comparison table and final appendix page inspected individually. No clipping, overlap, unresolved references, or overfull boxes.",
-  "zero_loss_comparison_rows_verified": 8,
-  "experiment_artifacts_modified_for_report": false
+  "pdf_sha256": "16078cea690dace67969aaec614d119b07bb0a3f462506b000f6aba854091993",
+  "visual_review": "All pages reviewed as rendered PNGs. No clipping, overlap, unresolved references, or overfull boxes.",
+  "experiment_artifacts_modified_for_report": false,
+  "efficiency_values_verified": 10
 }

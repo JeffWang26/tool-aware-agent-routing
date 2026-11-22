@@ -1,20 +1,14 @@
-# Project v2: Accuracy-Cost Routing for Tool Calls on Modal
-
-Private repository: [JeffWang26/tool-aware-agent-routing](https://github.com/JeffWang26/tool-aware-agent-routing). Course staff need explicit repository access; private visibility does not grant it automatically.
+# Project: Accuracy-Cost Routing for Tool Calls on Modal
 
 A standalone research project comparing `Qwen/Qwen2.5-3B-Instruct` (small) and `Qwen/Qwen2.5-32B-Instruct` (large). Model revisions are pinned in `config.json`. Each model uses one A100 80GB, BF16, vLLM 0.10.2, the Hermes tool parser, a 16,384-token context, up to 2,048 output tokens, temperature zero, and single-request concurrency. Inference uses private Modal RPC; no Fireworks key or manually configured model URL is needed.
 
-**Current status:** data collection, the primary experiment, and two offline exploratory extensions are complete. No further cloud calls are required to inspect the results. Original benchmark records and recorded model responses are retained verbatim, including their multilingual text.
+**Current status:** data collection and the routing comparisons are complete. No further cloud calls are required to inspect the results. Original benchmark records and recorded model responses are retained verbatim, including their multilingual text.
 
 ## Results at a glance
 
-The dataset contains 2,309 tasks and 4,618 paired responses: 1,982 training, 130 validation, and 197 test tasks. On the primary test set, Always Small achieved 59.90% accuracy at estimated active cost $0.541 per 1,000 tasks; Always Large achieved 74.62% at $2.205. Original Tool-aware B saved 21.49% but lost 3.55 percentage points of accuracy. Extended A matched observed large-model accuracy but saved only 1.04%.
+The dataset contains 2,309 tasks and 4,618 model responses: 1,982 training, 130 validation, and 197 test tasks. On the primary test set, Always Small achieved 59.90% accuracy at estimated active cost $0.541 per 1,000 tasks; Always Large achieved 74.62% at $2.205. Original Tool-aware B saved 21.49% but lost 3.55 percentage points of accuracy. Extended A matched observed large-model accuracy but saved only 1.04%.
 
-Two exploratory rounds evaluated 33 configurations each, including repeated controls: LR/HGB, nested group-OOF calibration, direct gain prediction, and four-state joint prediction. Small local improvements did not survive conservative simultaneous checks for noninferior accuracy and lower cost. One connected component contains 824 of the 982 Live training tasks, making cross-validation and calibration unstable.
-
-The small/large accuracy-cost tradeoff is supported. Robust superiority of tool-aware routing or strategy B over A has not been established. Extensions used the previously inspected test set and are exploratory.
-
-Read [the combined analysis](artifacts/exploration_comparison/analysis.md) and [the comparison figure](artifacts/exploration_comparison/tradeoff_comparison.png).
+Tool-aware B delivered 410.5 correct responses per dollar of estimated active inference versus 338.4 for Always Large. Its advantage over random routing at the same expected cost remains uncertain. See the [results summary](RESULTS_SUMMARY.md) and [paper draft](report/tool_aware_routing_report_draft.pdf).
 
 ## 1. Create an environment
 
@@ -102,21 +96,13 @@ Query-only uses request length. Tool-aware adds tool count, total top-level para
 
 A upgrades when predicted small-model success is below a threshold. B upgrades when predicted accuracy gain exceeds a weighted predicted cost increase. Baselines include Always Small/Large, rules, random upgrades, and schema-feature ablations.
 
-Run the exploratory RouterBench-style kNN comparison on the saved responses:
-
-```bash
-python -m tool_router compare-knn --out artifacts/knn_comparison
-```
-
-`knn_query_b` averages paired correctness over similar training requests using character TF-IDF and cosine similarity. It shares Query-only B's cost predictors and B rule. Validation selects the neighbor count and cost weight at the one-point tolerance. See `report.md`, `metadata.json`, and `paired_comparisons.json` in the comparison directory for the held-out results and paired intervals.
-
 ### RouterBench-style comparison
 
 ```bash
-python -m tool_router compare-routerbench --out artifacts/routerbench_comparison
+python -m tool_router compare-routerbench
 ```
 
-Run the full sensitivity study at 0, 0.5, 1, and 2 percentage points of allowed validation accuracy loss:
+The default run writes to `artifacts/routerbench_full/tol_0.01`. Run the full sensitivity study at 0, 0.5, 1, and 2 percentage points of allowed validation accuracy loss:
 
 ```bash
 python -m tool_router compare-routerbench --all-tolerances --out artifacts/routerbench_full
@@ -129,7 +115,7 @@ The full run writes a combined `summary.csv` and an index in `report.md`, with a
 3. Use the original one-point validation tolerance for the primary comparison and the registered tolerances for sensitivity analysis. The cascade considers parsing, structure, and type checks. Use the same 197 test tasks and resample the same tool groups when estimating paired differences.
 4. Report test accuracy, estimated cost per 1,000 tasks, savings, and 32B usage. For AIQ, use the same budget interval for each method, bounded by the mean costs of Always Small and Always Large on the test set, and allow both single-model endpoints in each frontier. Curves summarize the tested policy families and do not select the operating points.
 
-Outputs include `report.md`, `summary.csv`, `paired_comparisons.json`, `metadata.json`, and `tradeoff.png`. This is exploratory because the original test set has already been inspected. The comparison runs entirely on the cached data.
+Outputs include `report.md`, `summary.csv`, `paired_comparisons.json`, `metadata.json`, and `tradeoff.png`. This comparison uses cached outputs from the previously inspected test set.
 
 ## 7. Route a new task
 
@@ -163,30 +149,13 @@ python -m tool_router costs --ledger-dir artifacts/ledger --invoice-usd 12.34
 
 Replace the example value with your actual amount. Stopping the app preserves weight and ledger volumes. Do not stop it during collection. Offline cost savings need not equal production invoice savings when two GPUs stay warm at low traffic.
 
-## 9. Completed offline extensions
+## Archived calibration studies
 
-- `artifacts/exploration`: mixed old/Live calibration, 33 configurations.
-- `artifacts/exploration_live`: Live-only calibration, 33 configurations, including repeated raw/direct-gain controls.
-- `artifacts/exploration_comparison`: combined analysis, paired comparisons against Always Large, and fold-domain diagnostics.
-
-Extensions compare LR/shallow HGB, nested group-OOF sigmoid calibration, direct signed-gain Ridge/HGB, and four-state joint HGB. Thresholds use training Live OOF predictions only; external validation/test never select them. Always Small/Large are explicit candidates, unlike the original B grid's fallback behavior. These protocol changes must be disclosed.
+The two calibration rounds and their combined analysis are archived under [mixed calibration](artifacts/exploration/report.md), [Live-only calibration](artifacts/exploration_live/report.md), and [cross-round analysis](artifacts/exploration_comparison/analysis.md). Neither round showed a consistent improvement. The archive includes the original source snapshots. Reproductions with the current source use a fresh directory, for example:
 
 ```bash
-open artifacts/exploration_comparison/analysis.md
-open artifacts/exploration_comparison/tradeoff_comparison.png
-python -m tool_router.exploration_analysis
+python -m tool_router explore --out artifacts/exploration_reproduction --calibration-scope live
 ```
-
-English localization changed report-writing source bytes. Historical plans retain their original source hashes. Exact original snapshots are preserved in `code_snapshot.original.py.gz`; readable `code_snapshot.py` files are English presentation copies. `localization_audit.json` records hashes. Numerical results and fitted models are unchanged.
-
-To rerun using current English source, use new output directories:
-
-```bash
-python -m tool_router explore --out artifacts/exploration_live_en --calibration-scope live --bootstrap 10000
-python -m tool_router explore --out artifacts/exploration_mixed_en --calibration-scope mixed --bootstrap 10000
-```
-
-These commands do not call model APIs or require a running Modal deployment. Changes to code, data, or protocol require a fresh output directory. The analysis command reviews the two original saved extension directories.
 
 ## Scope and provenance
 

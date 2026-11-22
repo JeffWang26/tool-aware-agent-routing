@@ -1,5 +1,5 @@
 {
-  "status": "Exploratory analyses for report; test set was previously inspected",
+  "status": "Matched-cost analysis of the previously inspected test set",
   "draws": 10000,
   "seed": 42,
   "observations_sha256": "3f91f0b87c0f2a40095830cfcfbe2177e487ca1cac85b44212caa6905ceb5b85",
@@ -13,9 +13,8 @@
       "accuracy_advantage": 0.008869692662548445,
       "advantage_ci95": [
         -0.021146926541416318,
-        0.04072854591106657
+        0.04072854591106667
       ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
       "large_only_recovered": 36,
       "large_only_missed": 4,
       "small_only_lost": 10,
@@ -30,10 +29,9 @@
       "random_expected_accuracy": 0.741187302147684,
       "accuracy_advantage": -0.0051466930106282005,
       "advantage_ci95": [
-        -0.023387460049364053,
+        -0.02338746004936417,
         0.005408958373861266
       ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
       "large_only_recovered": 38,
       "large_only_missed": 2,
       "small_only_lost": 11,
@@ -48,10 +46,9 @@
       "random_expected_accuracy": 0.7042657310701905,
       "accuracy_advantage": 0.006394167406966855,
       "advantage_ci95": [
-        -0.020637223109133566,
-        0.043091450713090736
+        -0.020637223109133462,
+        0.043091450713090854
       ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
       "large_only_recovered": 33,
       "large_only_missed": 7,
       "small_only_lost": 11,
@@ -67,9 +64,8 @@
       "accuracy_advantage": 0.002029249015159995,
       "advantage_ci95": [
         0.0,
-        0.006938385274877659
+        0.006938385274877554
       ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
       "large_only_recovered": 40,
       "large_only_missed": 0,
       "small_only_lost": 11,
@@ -84,69 +80,14 @@
       "random_expected_accuracy": 0.7314319422658047,
       "accuracy_advantage": -0.00046747526072854484,
       "advantage_ci95": [
-        -0.012196575765979272,
-        0.014215852489751542
+        -0.012196575765979139,
+        0.014215852489751539
       ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
       "large_only_recovered": 37,
       "large_only_missed": 3,
       "small_only_lost": 11,
       "small_only_preserved": 0,
       "observed_large_fraction": 0.8984771573604061
-    },
-    {
-      "method": "new_tool_hgb_cal_a",
-      "router_accuracy": 0.7461928934010152,
-      "router_avg_cost_usd": 0.002171242603619233,
-      "equal_expected_cost_random_large_probability": 0.9795314276142482,
-      "random_expected_accuracy": 0.7431797533036203,
-      "accuracy_advantage": 0.0030131400973949507,
-      "advantage_ci95": [
-        0.0006528247841851825,
-        0.007620294812820243
-      ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
-      "large_only_recovered": 40,
-      "large_only_missed": 0,
-      "small_only_lost": 11,
-      "small_only_preserved": 0,
-      "observed_large_fraction": 0.9644670050761421
-    },
-    {
-      "method": "new_tool_hgb_cal_b",
-      "router_accuracy": 0.7411167512690355,
-      "router_avg_cost_usd": 0.0020786803430967783,
-      "equal_expected_cost_random_large_probability": 0.9239023242402215,
-      "random_expected_accuracy": 0.734990697476987,
-      "accuracy_advantage": 0.006126053792048558,
-      "advantage_ci95": [
-        -0.0035710700308041795,
-        0.02079455840315228
-      ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
-      "large_only_recovered": 39,
-      "large_only_missed": 1,
-      "small_only_lost": 11,
-      "small_only_preserved": 0,
-      "observed_large_fraction": 0.9390862944162437
-    },
-    {
-      "method": "new_tool_joint_hgb_b",
-      "router_accuracy": 0.7411167512690355,
-      "router_avg_cost_usd": 0.0021372331657276344,
-      "equal_expected_cost_random_large_probability": 0.9590920549640382,
-      "random_expected_accuracy": 0.7401709116444524,
-      "accuracy_advantage": 0.0009458396245831668,
-      "advantage_ci95": [
-        -0.003559413725816304,
-        0.0070299728098274575
-      ],
-      "note": "Exploratory comparison with uniformly random upgrades at equal EXPECTED mean cost; not an exact finite-sample dollar budget. Costs/fractions recomputed in each tool-group bootstrap.",
-      "large_only_recovered": 39,
-      "large_only_missed": 1,
-      "small_only_lost": 11,
-      "small_only_preserved": 0,
-      "observed_large_fraction": 0.9746192893401016
     }
   ]
 }
