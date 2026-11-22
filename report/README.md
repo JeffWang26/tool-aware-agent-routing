@@ -32,7 +32,7 @@ The script uses the saved model responses to reproduce the primary tradeoff figu
 
 The report summarizes cost efficiency as correct task responses per dollar of estimated active inference, calculated from the recorded accuracy and unrounded costs. Tool-aware B yields 410.5 correct responses per dollar versus 338.4 for Always Large, an improvement of 21.31%, alongside a 3.55-percentage-point accuracy loss. The metric is descriptive and is interpreted alongside the accuracy a workload requires.
 
-The paper keeps the primary comparison, the cost-matched random control, and the text kNN reference. The full baseline run and sensitivity outputs remain available in `artifacts/routerbench_full/`.
+The paper reports the primary comparison, the cost-matched random control, and AIQ across the budget range bounded by Always Small and Always Large. The archived baseline curves and sensitivity outputs are in `artifacts/routerbench_full/`. The text kNN AIQ of 68.53% comes from a separate run by the authors.
 
 ## Submission checks
 

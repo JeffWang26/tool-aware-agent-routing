@@ -144,10 +144,12 @@ Tool-aware A &145&73.60&2.149&2.57&342.5\\
 Tool-aware B &140&71.07&1.731&21.49&410.5\\
 Extended A &147&74.62&2.182&1.04&341.9\\
 Extended B$^{\dagger}$ &144&73.10&2.038&7.57&358.6\\
+Text kNN$^{\dagger}$ &146&74.11&2.110&4.34&351.3\\
+Text MLP$^{\dagger}$ &132&67.01&1.612&26.91&415.7\\
 Offline oracle &158&80.20&0.825&62.60&972.3\\
 \bottomrule
 \end{tabular}
-\caption{Original test results at the primary one-percentage-point validation tolerance. Costs estimate active inference. Correct / USD uses unrounded costs. $\dagger$Extended B missed the validation target. The oracle reads correctness labels.}
+\caption{Test results at the primary one-point validation tolerance. Costs estimate active inference. Correct / USD uses unrounded costs. $\dagger$ marks fallback policies below the validation target. The oracle reads correctness labels.}
 \label{tab:primary}
 \end{table*}
 
@@ -188,6 +190,27 @@ Its expected accuracy is $(1-q)\bar y_S+q\bar y_L$. We recompute the cost match 
 
 Query-only B scores 0.89 points above the matched random policy (95\% CI $[-2.11,4.07]$), and Tool-aware B scores 0.64 points above it ($[-2.06,4.31]$). The intervals leave the advantage of task-based selection uncertain.
 
+\subsection{Accuracy across budgets}
+\label{sec:aiq}
+AIQ averages accuracy along the upper envelope of randomized policy mixtures \citep{hu2024routerbench}. The budget spans Always Small to Always Large (\$0.541--\$2.205 per thousand tasks). Tool-aware B scores 68.93\%, 0.40 percentage points above kNN and 0.39 above MLP (Table~\ref{tab:aiq}). At the selected settings, Tool-aware B trades accuracy for savings relative to kNN and cost for accuracy relative to MLP (Table~\ref{tab:primary}). The paired 95\% confidence intervals for both accuracy differences include zero. Appendix~\ref{app:text} describes the text baselines.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lr@{\hspace{1.1em}}lr@{}}
+\toprule
+Policy family & AIQ (\%) & Policy family & AIQ (\%)\\
+\midrule
+Tool-aware B & 68.93 & Schema cascade & 68.52\\
+Tool-aware A & 68.67 & Query-only B & 68.26\\
+Extended B & 68.61 & Extended A & 68.04\\
+Text MLP & 68.54 & Fixed rule & 67.90\\
+Text kNN & 68.53 & Zero Router & 67.26\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory AIQ on the frozen test set.}
+\label{tab:aiq}
+\end{table}
+
 \subsection{Domain shift, group concentration, and errors}
 The models score 87.50\% (3B) and 93.70\% (32B) on old training tasks, compared with 63.24\% and 75.97\% on Live training tasks. The pilot therefore overestimated held-out Live accuracy. One connected training group contains 824 of the 982 Live training tasks (83.91\%), so group-based calibration folds have very different mixes of old and Live tasks. Exploratory checks with nonlinear predictors and probability calibration produced no consistent improvement on the previously inspected test set.
 
@@ -214,7 +237,7 @@ This is one small/large pair, one hardware configuration, one inference observat
 
 AST correctness is a benchmark contract, not proof that an external API would succeed or that the action is desirable. Accepted aliases and optional arguments can make some judgments sensitive to annotation conventions. No tools are executed, and no multi-turn planning, recovery, or human satisfaction is measured. The test sample has only 53 connected groups and very few parallel tasks. Bootstrap intervals hold trained policies fixed and cannot capture unobserved groups or retraining uncertainty.
 
-A training-set pilot checked the final model pair. We added the equal-cost and text comparisons after inspecting the original test results. The test set contains 53 groups, and the intervals condition on the fitted policies.
+A training-set pilot checked the final model pair. We added the equal-cost and AIQ comparisons after inspecting the original test results. AIQ estimates describe the observed test curves. The paired intervals condition on the fitted policies.
 
 \section*{Ethical Considerations}
 Real agent tools can expose private data or cause financial, account, or device changes. Our harness generates calls only and never executes them; the illustrated cloud and device APIs are benchmark schemas. A deployed router would still require authorization checks, least-privilege credentials, argument validation, and confirmation for consequential actions regardless of model size.
@@ -250,8 +273,11 @@ python -m tool_router compare-routerbench \
 \end{lstlisting}
 
 
-\section{Text-Based Routing Reference}
-The text kNN baseline uses training-fitted character 2--4 gram TF-IDF and predicts each model's success rate from nearby requests. It shares Query-only B's cost predictors. Validation selected 60 neighbors and a cost weight of 5.1105. Its validation accuracy was 66.92\%, below the 69.00\% target. The fallback policy answered 146 of 197 test tasks correctly (74.11\%) and saved 4.34\% relative to Always Large. The paired accuracy difference against Always Large was $-0.51$ points (95\% CI $[-2.41,+1.18]$). The full comparison outputs and software versions are recorded under \texttt{artifacts/routerbench\_full}.
+\section{Additional Routing Baselines}
+\label{app:text}
+The text kNN baseline uses training-fitted character 2--4 gram TF-IDF and predicts each model's success rate from nearby requests. It shares Query-only B's cost predictors. Validation selected 60 neighbors and a cost weight of 5.1105. Its validation accuracy was 66.92\%, below the 69.00\% target. The fallback policy answered 146 of 197 test tasks correctly (74.11\%) and saved 4.34\% relative to Always Large. The paired accuracy difference against Always Large was $-0.51$ points (95\% CI $[-2.41,+1.18]$).
+
+The text MLP applies SVD to the same character features. The schema cascade runs 3B first and pays for both models when schema validation triggers escalation. Zero Router uses a request-independent probability of choosing 32B. The fixed rule contributes one point to its AIQ envelope alongside the single-model endpoints. Archived comparison outputs are in \texttt{artifacts/routerbench\_full}.
 
 \section{Illustrative Tool-Call Cases}
 \label{app:cases}

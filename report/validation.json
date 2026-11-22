@@ -8,8 +8,13 @@
   "unresolved_references": 0,
   "paid_model_calls_for_report": 0,
   "author_and_named_contributions_pending": true,
-  "pdf_sha256": "16078cea690dace67969aaec614d119b07bb0a3f462506b000f6aba854091993",
-  "visual_review": "All pages reviewed as rendered PNGs. No clipping, overlap, unresolved references, or overfull boxes.",
+  "pdf_sha256": "33c1161c3b2faf697eda99b2393a562e43edce09712d69fb435e59393b86e1ad",
+  "visual_review": "Revised pages rendered and reviewed with no clipping, overlap, unresolved references, or overfull boxes.",
   "experiment_artifacts_modified_for_report": false,
-  "efficiency_values_verified": 10
+  "efficiency_values_verified": 12,
+  "aiq_comparison": {
+    "rows_reproduced_from_archived_data": 9,
+    "knn_reported_percent": 68.53,
+    "knn_result_source": "Separate experimental run reported by the authors"
+  }
 }
