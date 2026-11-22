@@ -7,9 +7,9 @@
   "overfull_boxes": 0,
   "unresolved_references": 0,
   "paid_model_calls_for_report": 0,
-  "author_and_named_contributions_pending": true,
-  "pdf_sha256": "33c1161c3b2faf697eda99b2393a562e43edce09712d69fb435e59393b86e1ad",
-  "visual_review": "Revised pages rendered and reviewed with no clipping, overlap, unresolved references, or overfull boxes.",
+  "author_and_named_contributions_pending": false,
+  "pdf_sha256": "7c10a41c980db893bec843fb8f2db175ea81f703a27b3c530c2669b9b961643e",
+  "visual_review": "The title page was rendered and reviewed after the author ID labels were removed. The other seven rendered pages match the previous verified draft. No clipping, overlap, unresolved references, or overfull boxes.",
   "experiment_artifacts_modified_for_report": false,
   "efficiency_values_verified": 12,
   "aiq_comparison": {

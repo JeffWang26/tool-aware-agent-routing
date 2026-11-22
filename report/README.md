@@ -4,7 +4,7 @@ The English report uses the official ACL style. The main text includes limitatio
 
 ## Draft status
 
-The draft uses a team label in `authorinfo.tex`. Before submission, confirm the author list, affiliation, individual contributions, and any disclosures required by the course.
+The draft lists the three authors, their Andrew IDs, and their contributions. Confirm the affiliation or course information to include and any disclosures required by the course before submission.
 
 ## Build
 
@@ -32,11 +32,11 @@ The script uses the saved model responses to reproduce the primary tradeoff figu
 
 The report summarizes cost efficiency as correct task responses per dollar of estimated active inference, calculated from the recorded accuracy and unrounded costs. Tool-aware B yields 410.5 correct responses per dollar versus 338.4 for Always Large, an improvement of 21.31%, alongside a 3.55-percentage-point accuracy loss. The metric is descriptive and is interpreted alongside the accuracy a workload requires.
 
-The paper reports the primary comparison, the cost-matched random control, and AIQ across the budget range bounded by Always Small and Always Large. The archived baseline curves and sensitivity outputs are in `artifacts/routerbench_full/`. The text kNN AIQ of 68.53% comes from a separate run by the authors.
+The paper reports the primary comparison, the cost-matched random control, and AIQ across the budget range bounded by Always Small and Always Large. The archived baseline curves and sensitivity outputs are in `artifacts/routerbench_full/`.
 
 ## Submission checks
 
-1. Confirm the author names, affiliation, individual contributions, and required disclosures.
+1. Confirm the affiliation or course information and any required disclosures.
 2. Rebuild and verify the main-text page limit.
 3. Verify that course staff can open any repository link included in the submission.
 
